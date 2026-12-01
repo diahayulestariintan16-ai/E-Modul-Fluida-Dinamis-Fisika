@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E-Modul & Virtual Lab Fluida Dinamis — BlackPink Edition</title>
+<style>
+  :root {
+    --bg-main: #0D0D12;
+    --bg-card: #181822;
+    --bg-soft: #222230;
+    --pink-hot: #FF2A85;
+    --pink-neon: #FF7EB3;
+    --pink-soft: rgba(255, 42, 133, 0.14);
+    --text-main: #F8F8FC;
+    --text-muted: #B4B4C7;
+    --border-pink: rgba(255, 42, 133, 0.35);
+    --success: #00E676;
+    --warning: #FFD54F;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+  body { background: var(--bg-main); color: var(--text-main); line-height: 1.6; padding-bottom: 48px; }
+
+  header {
+    background: linear-gradient(135deg, #14141D 0%, #2D0C1E 100%);
+    border-bottom: 2px solid var(--pink-hot);
+    padding: 22px 16px;
+    text-align: center;
+    box-shadow: 0 4px 24px rgba(255, 42, 133, 0.25);
+  }
+  .badge {
+    display: inline-block; background: var(--pink-hot); color: #fff;
+    font-size: 11px; font-weight: 700; padding: 4px 12px; border-radius: 99px;
+    letter-spacing: 0.8px; text-transform: uppercase; margin-bottom: 8px;
+  }
+  header h1 { font-size: 1.6rem; font-weight: 800; color: #fff; }
+  header h1 span { color: var(--pink-neon); }
+  header p { font-size: 0.88rem; color: var(--text-muted); margin-top: 4px; }
+  .sync-pill {
+    display: inline-block; margin-top: 8px; font-size: 11px; padding: 4px 12px;
+    border-radius: 99px; background: rgba(0, 230, 118, 0.14); color: var(--success);
+    border: 1px solid rgba(0, 230, 118, 0.4); font-weight: 600;
+  }
+
+  nav {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+    padding: 12px; background: #12121A; position: sticky; top: 0; z-index: 100;
+    border-bottom: 1px solid var(--border-pink);
+  }
+  .tab-btn {
+    background: var(--bg-card); color: var(--text-muted); border: 1px solid var(--border-pink);
+    padding: 8px 14px; border-radius: 10px; font-size: 0.84rem; font-weight: 600;
+    cursor: pointer; transition: all 0.2s ease;
+  }
+  .tab-btn:hover { border-color: var(--pink-neon); color: #fff; }
+  .tab-btn.active {
+    background: linear-gradient(135deg, var(--pink-hot), #D81B60);
+    color: #fff; border-color: var(--pink-neon);
+    box-shadow: 0 0 14px rgba(255, 42, 133, 0.5);
+  }
+
+  .container { max-width: 980px; margin: 18px auto; padding: 0 14px; }
+  .section { display: none; animation: fadeIn 0.25s ease; }
+  .section.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  .card {
+    background: var(--bg-card); border: 1px solid var(--border-pink);
+    border-radius: 14px; padding: 18px; margin-bottom: 16px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  }
+  .card h2 {
+    font-size: 1.15rem; color: var(--pink-neon); margin-bottom: 10px;
+    border-left: 4px solid var(--pink-hot); padding-left: 10px;
+  }
+  .card h3 { font-size: 1rem; color: #fff; margin: 12px 0 6px; }
+  .formula-box {
+    background: var(--pink-soft); border: 1px dashed var(--pink-neon);
+    border-radius: 10px; padding: 12px; text-align: center;
+    font-weight: 700; color: #fff; margin: 10px 0; font-size: 1.02rem;
+  }
+  ul, ol { margin-left: 20px; color: var(--text-muted); }
+  li { margin-bottom: 5px; }
+  strong { color: #fff; }
+
+  /* Video + QR Code Grid */
+  .media-grid {
+    display: grid;
+    grid-template-columns: 1fr 165px;
+    gap: 14px;
+    margin: 12px 0;
+    align-items: stretch;
+  }
+  @media (max-width: 680px) {
+    .media-grid { grid-template-columns: 1fr; }
+  }
+  .video-wrap {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+    border-radius: 12px;
+    border: 1px solid var(--pink-hot);
+    background: #000;
+  }
+  .video-wrap iframe {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;
+  }
+  .qr-box {
+    background: var(--bg-soft);
+    border: 1px solid var(--border-pink);
+    border-radius: 12px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .qr-box img {
+    width: 115px;
+    height: 115px;
+    border-radius: 8px;
+    border: 2px solid var(--pink-neon);
+    background: #fff;
+    padding: 4px;
+    margin-bottom: 8px;
+  }
+  .qr-box span {
+    font-size: 0.74rem;
+    color: var(--pink-neon);
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .qr-box a {
+    margin-top: 6px;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    text-decoration: underline;
+  }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+  input[type="text"], textarea, select {
+    width: 100%; background: var(--bg-soft); border: 1px solid var(--border-pink);
+    color: #fff; padding: 8px 10px; border-radius: 8px; font-size: 0.9rem; margin-top: 4px;
+  }
+  input:focus, textarea:focus, select:focus {
+    outline: none; border-color: var(--pink-hot); box-shadow: 0 0 8px rgba(255, 42, 133, 0.35);
+  }
+
+  .btn {
+    background: linear-gradient(135deg, var(--pink-hot), #C2185B);
+    color: #fff; border: none; padding: 9px 16px; border-radius: 8px;
+    font-weight: 700; font-size: 0.85rem; cursor: pointer; transition: 0.2s;
+  }
+  .btn:hover { filter: brightness(1.12); transform: translateY(-1px); }
+  .btn-outline {
+    background: transparent; border: 1px solid var(--pink-neon); color: var(--pink-neon);
+    padding: 7px 12px; border-radius: 8px; font-weight: 600; font-size: 0.82rem;
+    cursor: pointer; text-decoration: none; display: inline-block;
+  }
+  .btn-outline:hover { background: var(--pink-soft); color: #fff; }
+
+  canvas {
+    width: 100%; height: 220px; background: #09090D;
+    border: 1px solid var(--pink-hot); border-radius: 12px; display: block; margin: 10px 0;
+  }
+  .anim-canvas { height: 155px; }
+  .controls {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px; background: var(--bg-soft); padding: 12px; border-radius: 10px;
+  }
+  .slider-label { display: flex; justify-content: space-between; font-size: 0.84rem; color: var(--pink-neon); font-weight: 600; }
+  input[type="range"] { width: 100%; accent-color: var(--pink-hot); margin-top: 6px; }
+  .meter-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-top: 10px; }
+  .meter {
+    background: #111118; border: 1px solid var(--border-pink); border-radius: 10px;
+    padding: 10px; text-align: center;
+  }
+  .meter .val { font-size: 1.18rem; font-weight: 800; color: var(--pink-neon); }
+  .meter .lbl { font-size: 0.74rem; color: var(--text-muted); }
+
+  table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 0.88rem; }
+  th, td { border: 1px solid var(--border-pink); padding: 8px 10px; text-align: center; }
+  th { background: rgba(255, 42, 133, 0.22); color: var(--pink-neon); }
+
+  .q-item { background: var(--bg-soft); padding: 12px; border-radius: 10px; margin-bottom: 10px; border-left: 3px solid var(--pink-hot); }
+  .opt-label { display: block; padding: 5px 8px; margin-top: 4px; border-radius: 6px; cursor: pointer; font-size: 0.88rem; }
+  .opt-label:hover { background: rgba(255, 42, 133, 0.12); }
+  .feedback { margin-top: 6px; font-size: 0.84rem; font-weight: 600; }
+  .correct { color: var(--success); }
+  .wrong { color: #FF5252; }
+
+  @media print {
+    nav, .btn, .btn-outline, input[type="range"] { display: none !important; }
+    body, .card { background: #fff !important; color: #000 !important; border-color: #ccc !important; }
+    .section { display: block !important; }
+    h1, h2, h3, strong, .val { color: #C2185B !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="badge">E-Modul Interaktif Fisika SMA Kelas XI • Kurikulum Merdeka</div>
+  <h1>FLUIDA DINAMIS <span>ITU SERU!</span></h1>
+  <p>Terintegrasi STEM & Virtual Lab Interaktif • Penulis: Intan Diah Ayu Lestari</p>
+  <div class="sync-pill" id="syncStatus">● Sesi Aktif: Siap Belajar</div>
+</header>
+
+<nav>
+  <button class="tab-btn active" onclick="showTab('identitas', this)">1. Identitas & CP</button>
+  <button class="tab-btn" onclick="showTab('materi', this)">2. Modul 1–4</button>
+  <button class="tab-btn" onclick="showTab('lkpd1', this)">3. Lab Kontinuitas (LKPD 1)</button>
+  <button class="tab-btn" onclick="showTab('lkpd2', this)">4. Lab Bernoulli (LKPD 2)</button>
+  <button class="tab-btn" onclick="showTab('lkpd34', this)">5. LKPD 3 & 4</button>
+  <button class="tab-btn" onclick="showTab('evaluasi', this)">6. Evaluasi (25 Soal)</button>
+</nav>
+
+<div class="container">
+
+  <!-- TAB 1: IDENTITAS & CP -->
+  <div id="identitas" class="section active">
+    <div class="card">
+      <h2>Identitas Peserta Didik (Monitoring Real-Time)</h2>
+      <p style="color:var(--text-muted); font-size:0.88rem; margin-bottom:10px;">Isi nama dan kelasmu terlebih dahulu agar progres pengerjaan otomatis terekam di lembar monitoring guru.</p>
+      <div class="grid-2">
+        <div><label>Nama Lengkap Siswa</label><input type="text" id="namaSiswa" placeholder="Masukkan nama lengkap..." onchange="kirimProgress('Mengerjakan', 'Identitas')"></div>
+        <div><label>Kelas</label><input type="text" id="kelasSiswa" placeholder="Contoh: XI IPA 1" onchange="kirimProgress('Mengerjakan', 'Identitas')"></div>
+        <div><label>Nama Kelompok</label><input type="text" id="kelompokSiswa" placeholder="Contoh: Kelompok Bernoulli"></div>
+        <div><label>Tanggal Pengerjaan</label><input type="text" id="tanggalSiswa" placeholder="Contoh: 1 Desember 2026"></div>
+      </div>
+      <div style="margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap;">
+        <button class="btn" onclick="mulaiBelajar()">Simpan Identitas & Mulai Belajar</button>
+        <button class="btn-outline" onclick="window.print()">Cetak / Simpan PDF Laporan</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Capaian Pembelajaran (CP) & Alur Tujuan Pembelajaran (ATP)</h2>
+      <p style="color:var(--text-muted); font-size:0.88rem;">Acuan Resmi: Permendikdasmen Nomor 13 Tahun 2025 & Keputusan Kepala BSKAP Kemendikdasmen Fase F.</p>
+      <table>
+        <thead>
+          <tr><th>Kode</th><th>Tujuan Pembelajaran (TP)</th><th>Bagian</th><th>JP</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>11.FD.1</td><td style="text-align:left">Menentukan ciri-ciri fluida ideal serta membedakan aliran laminer dan turbulen.</td><td>Modul 1</td><td>2 JP</td></tr>
+          <tr><td>11.FD.2</td><td style="text-align:left">Menerapkan persamaan debit dan asas kontinuitas untuk menganalisis hubungan luas penampang dan kelajuan.</td><td>Modul 2 & LKPD 1</td><td>2 JP</td></tr>
+          <tr><td>11.FD.3</td><td style="text-align:left">Menurunkan dan menerapkan persamaan Hukum Bernoulli dalam menyelesaikan permasalahan fluida bergerak.</td><td>Modul 3</td><td>3 JP</td></tr>
+          <tr><td>11.FD.4</td><td style="text-align:left">Menghitung kelajuan aliran fluida dan gaya angkat pada tangki bocor, venturimeter, tabung pitot, penyemprot, dan sayap pesawat.</td><td>Modul 4</td><td>3 JP</td></tr>
+          <tr><td>11.FD.5</td><td style="text-align:left">Melakukan penyelidikan virtual, merancang purwarupa sederhana berbasis Bernoulli, serta menyelesaikan LKPD interaktif.</td><td>LKPD 2, 3, & 4</td><td>2 JP</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- TAB 2: MATERI MODUL 1-4 DENGAN VIDEO YOUTUBE + QR CODE -->
+  <div id="materi" class="section">
+    <!-- MODUL 1 -->
+    <div class="card">
+      <h2>Modul 1: Konsep Fluida Ideal & Jenis Aliran</h2>
+      <p style="color:var(--text-muted)"><strong>Aliran Laminer:</strong> Lapisan fluida bergerak mulus sejajar tanpa saling berpotongan. <strong>Aliran Turbulen:</strong> Aliran tak beraturan yang membentuk pusaran-pusaran kecil (vorteks).</p>
+
+      <div class="media-grid">
+        <div class="video-wrap">
+          <iframe src="https://www.youtube.com/embed/SvL7v1ugGW0" title="Video Modul 1: Aliran Laminer & Turbulen" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <div class="qr-box">
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://youtu.be/SvL7v1ugGW0" alt="QR Video Modul 1">
+          <span>Scan QR Video 1<br>(Aliran Laminer & Turbulen)</span>
+          <a href="https://youtu.be/SvL7v1ugGW0" target="_blank" rel="noopener">Buka di YouTube ↗</a>
+        </div>
+      </div>
+
+      <canvas id="animModul1" class="anim-canvas" width="860" height="155"></canvas>
+
+      <h3>4 Ciri Utama Fluida Ideal:</h3>
+      <ol>
+        <li><strong>Tidak kompresibel:</strong> Volume dan massa jenis fluida (&rho;) tetap konstan.</li>
+        <li><strong>Non-viskos:</strong> Tidak mengalami gesekan internal maupun gesekan dengan dinding pipa.</li>
+        <li><strong>Aliran stasioner (tunak):</strong> Kecepatan, tekanan, dan massa jenis di setiap titik konstan terhadap waktu.</li>
+        <li><strong>Tidak berotasi (irrotational):</strong> Partikel mengikuti garis arus (streamline) tanpa berputar terhadap pusat massanya.</li>
+      </ol>
+    </div>
+
+    <!-- MODUL 2 -->
+    <div class="card">
+      <h2>Modul 2: Debit dan Prinsip Asas Kontinuitas</h2>
+      <p style="color:var(--text-muted)">Debit aliran (Q) adalah volume fluida yang mengalir tiap satuan waktu. Pada fluida tak termampatkan, debit di setiap penampang pipa selalu konstan:</p>
+      <div class="formula-box">Q = V / t = A · v &nbsp;&nbsp;|&nbsp;&nbsp; Q₁ = Q₂ &nbsp;&hArr;&nbsp; A₁ · v₁ = A₂ · v₂</div>
+
+      <div class="media-grid">
+        <div class="video-wrap">
+          <iframe src="https://www.youtube.com/embed/lsDYpZKTqSI" title="Video Modul 2: Debit dan Asas Kontinuitas" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <div class="qr-box">
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://youtu.be/lsDYpZKTqSI" alt="QR Video Modul 2">
+          <span>Scan QR Video 2<br>(Debit & Kontinuitas)</span>
+          <a href="https://youtu.be/lsDYpZKTqSI" target="_blank" rel="noopener">Buka di YouTube ↗</a>
+        </div>
+      </div>
+
+      <p style="font-size:0.88rem; color:var(--text-muted);"><strong>Contoh:</strong> Pipa berdiameter d₁ = 8 cm (v₁ = 1,5 m/s) menyempit menjadi d₂ = 4 cm. Maka v₂ = (8/4)² × 1,5 = 4 × 1,5 = <strong>6 m/s</strong>.</p>
+    </div>
+
+    <!-- MODUL 3 -->
+    <div class="card">
+      <h2>Modul 3: Hukum Bernoulli</h2>
+      <p style="color:var(--text-muted)">Berdasarkan hukum kekekalan energi mekanik pada fluida ideal bergerak:</p>
+      <div class="formula-box">P₁ + ½&rho;v₁² + &rho;gh₁ = P₂ + ½&rho;v₂² + &rho;gh₂</div>
+      <p style="color:var(--pink-neon); font-weight:600; font-size:0.9rem;">Asas Bernoulli: Pada ketinggian sama (h₁ = h₂), tempat dengan kelajuan fluida besar (v besar) memiliki tekanan statis kecil (P kecil).</p>
+
+      <div class="media-grid">
+        <div class="video-wrap">
+          <iframe src="https://www.youtube.com/embed/UJ3-Zm1wbIQ" title="Video Modul 3: Konsep & Animasi Hukum Bernoulli" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <div class="qr-box">
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://youtu.be/UJ3-Zm1wbIQ" alt="QR Video Modul 3">
+          <span>Scan QR Video 3<br>(Hukum Bernoulli)</span>
+          <a href="https://youtu.be/UJ3-Zm1wbIQ" target="_blank" rel="noopener">Buka di YouTube ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODUL 4 -->
+    <div class="card">
+      <h2>Modul 4: Aplikasi Hukum Bernoulli dalam Teknologi</h2>
+
+      <div class="media-grid">
+        <div class="video-wrap">
+          <iframe src="https://www.youtube.com/embed/AKf25-11gjY" title="Video Modul 4: Penerapan Hukum Bernoulli" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <div class="qr-box">
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://youtu.be/AKf25-11gjY" alt="QR Video Modul 4">
+          <span>Scan QR Video 4<br>(Penerapan Bernoulli)</span>
+          <a href="https://youtu.be/AKf25-11gjY" target="_blank" rel="noopener">Buka di YouTube ↗</a>
+        </div>
+      </div>
+
+      <canvas id="animModul4" class="anim-canvas" width="860" height="155"></canvas>
+
+      <ul>
+        <li><strong>Teorema Torricelli (Tangki Bocor):</strong> v = &radic;(2gh) &nbsp;dan&nbsp; jarak pancaran x = 2&radic;(h · h₂)</li>
+        <li><strong>Venturimeter Tanpa Manometer:</strong> v₁ = A₂ · &radic;[ 2gh / (A₁² &minus; A₂²) ]</li>
+        <li><strong>Venturimeter Dengan Manometer:</strong> v₁ = A₂ · &radic;[ 2(&rho;' &minus; &rho;)gh / &rho;(A₁² &minus; A₂²) ]</li>
+        <li><strong>Tabung Pitot:</strong> v = &radic;(2&rho;'gh / &rho;<sub>gas</sub>)</li>
+        <li><strong>Gaya Angkat Sayap Pesawat (Airfoil):</strong> F<sub>angkat</sub> = (P<sub>bawah</sub> &minus; P<sub>atas</sub>)A = ½&rho;(v<sub>atas</sub>² &minus; v<sub>bawah</sub>²)A</li>
+        <li><strong>Penyemprot Parfum / Venturi Sprayer:</strong> Tiupan udara cepat di atas ujung pipa vertikal menurunkan tekanan nosel sehingga cairan terangkat menyembur.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- TAB 3: VIRTUAL LAB KONTINUITAS (LKPD 1) -->
+  <div id="lkpd1" class="section">
+    <div class="card">
+      <h2>LKPD 1: Virtual Lab Debit & Asas Kontinuitas</h2>
+      <p style="color:var(--text-muted); font-size:0.88rem;">Atur debit aliran (Q) dan luas penampang penyempitan (A₂) pada simulasi di bawah ini, lalu catat hasil pengukuran speedometer ke dalam tabel pengamatan!</p>
+
+      <canvas id="canvasKontinuitas" width="860" height="220"></canvas>
+
+      <div class="controls">
+        <div>
+          <div class="slider-label"><span>Debit Aliran (Q)</span><span id="lblQ1">4.0 m³/s</span></div>
+          <input type="range" id="sliderQ1" min="1" max="8" step="0.5" value="4" oninput="updateKontinuitas()">
+        </div>
+        <div>
+          <div class="slider-label"><span>Luas Penampang A₂</span><span id="lblA2">1.0 m²</span></div>
+          <input type="range" id="sliderA2" min="0.4" max="2.5" step="0.1" value="1.0" oninput="updateKontinuitas()">
+        </div>
+      </div>
+
+      <div class="meter-grid">
+        <div class="meter"><div class="val" id="m1_A1">2.50 m²</div><div class="lbl">Luas Pipa Kiri (A₁)</div></div>
+        <div class="meter"><div class="val" id="m1_v1">1.60 m/s</div><div class="lbl">Kelajuan Kiri (v₁)</div></div>
+        <div class="meter"><div class="val" id="m1_A2">1.00 m²</div><div class="lbl">Luas Uji (A₂)</div></div>
+        <div class="meter"><div class="val" id="m1_v2">4.00 m/s</div><div class="lbl">Kelajuan Uji (v₂)</div></div>
+        <div class="meter"><div class="val" id="m1_Q">4.00 m³/s</div><div class="lbl">Debit Q = A₂ · v₂</div></div>
+      </div>
+
+      <div style="margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap;">
+        <button class="btn-outline" onclick="recordLKPD1(1)">+ Catat ke Baris 1 (Lebar)</button>
+        <button class="btn-outline" onclick="recordLKPD1(2)">+ Catat ke Baris 2 (Sedang)</button>
+        <button class="btn-outline" onclick="recordLKPD1(3)">+ Catat ke Baris 3 (Sempit)</button>
+      </div>
+
+      <table>
+        <thead>
+          <tr><th>Kondisi Pipa</th><th>Luas A (m²)</th><th>Kelajuan v (m/s)</th><th>Debit Q = A · v (m³/s)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1. Penampang Lebar</td><td><input type="text" id="t1_a1"></td><td><input type="text" id="t1_v1"></td><td><input type="text" id="t1_q1"></td></tr>
+          <tr><td>2. Penampang Sedang</td><td><input type="text" id="t1_a2"></td><td><input type="text" id="t1_v2"></td><td><input type="text" id="t1_q2"></td></tr>
+          <tr><td>3. Penampang Sempit</td><td><input type="text" id="t1_a3"></td><td><input type="text" id="t1_v3"></td><td><input type="text" id="t1_q3"></td></tr>
+        </tbody>
+      </table>
+
+      <h3>Analisis & Kesimpulan Kelompok:</h3>
+      <textarea rows="3" placeholder="Tuliskan kesimpulan hubungan luas penampang (A), kelajuan (v), dan kekonstanan debit (Q)..."></textarea>
+    </div>
+  </div>
+
+  <!-- TAB 4: VIRTUAL LAB BERNOULLI (LKPD 2) -->
+  <div id="lkpd2" class="section">
+    <div class="card">
+      <h2>LKPD 2: Virtual Lab Hukum Bernoulli & Proyek Venturi Sprayer</h2>
+      <p style="color:var(--text-muted); font-size:0.88rem;">Amati perubahan tinggi kolom air pada tabung manometer (tekanan statis P) saat diameter tengah pipa dipersempit!</p>
+
+      <canvas id="canvasBernoulli" width="860" height="220"></canvas>
+
+      <div class="controls">
+        <div>
+          <div class="slider-label"><span>Debit Aliran (Q)</span><span id="lblQ2">5.0 m³/s</span></div>
+          <input type="range" id="sliderQ2" min="2" max="8" step="0.5" value="5" oninput="updateBernoulli()">
+        </div>
+        <div>
+          <div class="slider-label"><span>Luas Leher Venturi (A₂)</span><span id="lblB_A2">1.0 m²</span></div>
+          <input type="range" id="sliderB_A2" min="0.5" max="2.5" step="0.1" value="1.0" oninput="updateBernoulli()">
+        </div>
+        <div>
+          <div class="slider-label"><span>Massa Jenis (&rho;)</span><span id="lblRho">1000 kg/m³</span></div>
+          <input type="range" id="sliderRho" min="800" max="1200" step="100" value="1000" oninput="updateBernoulli()">
+        </div>
+      </div>
+
+      <div class="meter-grid">
+        <div class="meter"><div class="val" id="b_A2">1.00 m²</div><div class="lbl">Luas Tengah (A₂)</div></div>
+        <div class="meter"><div class="val" id="b_v2">5.00 m/s</div><div class="lbl">Kelajuan (v₂)</div></div>
+        <div class="meter"><div class="val" id="b_P2">109.5 kPa</div><div class="lbl">Tekanan Statis (P₂)</div></div>
+        <div class="meter"><div class="val" id="b_E">122.0 kPa</div><div class="lbl">Energi P + ½&rho;v²</div></div>
+      </div>
+
+      <div style="margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap;">
+        <button class="btn-outline" onclick="recordLKPD2(1)">+ Percobaan 1</button>
+        <button class="btn-outline" onclick="recordLKPD2(2)">+ Percobaan 2</button>
+        <button class="btn-outline" onclick="recordLKPD2(3)">+ Percobaan 3</button>
+        <button class="btn-outline" onclick="recordLKPD2(4)">+ Percobaan 4</button>
+      </div>
+
+      <table>
+        <thead>
+          <tr><th>Percobaan</th><th>Luas A (m²)</th><th>Kelajuan v (m/s)</th><th>Tekanan P (kPa)</th><th>Energi Bernoulli (kPa)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td><input type="text" id="b2_a1"></td><td><input type="text" id="b2_v1"></td><td><input type="text" id="b2_p1"></td><td><input type="text" id="b2_e1"></td></tr>
+          <tr><td>2</td><td><input type="text" id="b2_a2"></td><td><input type="text" id="b2_v2"></td><td><input type="text" id="b2_p2"></td><td><input type="text" id="b2_e2"></td></tr>
+          <tr><td>3</td><td><input type="text" id="b2_a3"></td><td><input type="text" id="b2_v3"></td><td><input type="text" id="b2_p3"></td><td><input type="text" id="b2_e3"></td></tr>
+          <tr><td>4</td><td><input type="text" id="b2_a4"></td><td><input type="text" id="b2_v4"></td><td><input type="text" id="b2_p4"></td><td><input type="text" id="b2_e4"></td></tr>
+        </tbody>
+      </table>
+
+      <h3>Proyek Rekayasa STEM (Venturi Sprayer):</h3>
+      <p style="color:var(--text-muted); font-size:0.88rem;">Jelaskan mengapa cairan pupuk di dalam botol dapat naik dan menyembur menjadi kabut halus saat sedotan mendatar di bagian atas ditiup kencang:</p>
+      <textarea rows="3" placeholder="Tuliskan penjelasan ilmiah berdasarkan Hukum Bernoulli..."></textarea>
+    </div>
+  </div>
+
+  <!-- TAB 5: LKPD 3 & 4 -->
+  <div id="lkpd34" class="section">
+    <div class="card">
+      <h2>LKPD 3: Lengkapi Jalur Air! (Isian Interaktif)</h2>
+      <div id="lkpd3Container"></div>
+      <button class="btn" onclick="cekLKPD3()" style="margin-top:10px;">Periksa Jawaban LKPD 3</button>
+      <div id="skorLKPD3" class="feedback"></div>
+    </div>
+
+    <div class="card">
+      <h2>LKPD 4: Tebak Cepat! (Menjodohkan Istilah)</h2>
+      <div id="lkpd4Container"></div>
+      <button class="btn" onclick="cekLKPD4()" style="margin-top:10px;">Periksa Jawaban LKPD 4</button>
+      <div id="skorLKPD4" class="feedback"></div>
+    </div>
+  </div>
+
+  <!-- TAB 6: EVALUASI AKHIR 25 SOAL -->
+  <div id="evaluasi" class="section">
+    <div class="card">
+      <h2>Evaluasi Akhir Bagian A: 15 Soal Pilihan Ganda (Monitoring Real-Time)</h2>
+      <div id="pgContainer"></div>
+      <button class="btn" onclick="selesaiEvaluasi()" style="margin-top:10px;">Selesai & Kirim Nilai Akhir</button>
+      <div id="skorPG" class="feedback" style="font-size:1rem;"></div>
+    </div>
+
+    <div class="card">
+      <h2>Evaluasi Akhir Bagian B: 10 Soal Esai / Uraian</h2>
+      <div id="esaiContainer"></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// Ganti URL di bawah ini dengan URL Web App Google Apps Script kamu jika mengaktifkan monitoring Sheets:
+const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzs82G6RlHGgpQacPqbWCql-NhBbGOWQ74qdrQV-ps5tsF7uTVFMLMMNZm3xJrwZzOKrQ/exec";
+const SESSION_ID = "SES-" + Math.floor(100000000 + Math.random() * 900000000);
+document.getElementById("syncStatus").innerText = "● " + SESSION_ID + " (Siap Belajar)";
+
+function showTab(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function mulaiBelajar() {
+  kirimProgress("Mengerjakan", "Modul 1-4");
+  showTab('materi', document.querySelectorAll('.tab-btn')[1]);
+}
+
+// ==================== VIRTUAL LAB 1: KONTINUITAS ====================
+let particles1 = Array.from({length: 45}, (_, i) => ({
+  x: (i / 45) * 860,
+  yOffset: (Math.random() - 0.5) * 0.75
+}));
+
+function updateKontinuitas() {
+  const Q = parseFloat(document.getElementById('sliderQ1').value);
+  const A2 = parseFloat(document.getElementById('sliderA2').value);
+  const A1 = 2.5;
+  const v1 = Q / A1;
+  const v2 = Q / A2;
+
+  document.getElementById('lblQ1').innerText = Q.toFixed(1) + ' m³/s';
+  document.getElementById('lblA2').innerText = A2.toFixed(1) + ' m²';
+  document.getElementById('m1_A1').innerText = A1.toFixed(2) + ' m²';
+  document.getElementById('m1_v1').innerText = v1.toFixed(2) + ' m/s';
+  document.getElementById('m1_A2').innerText = A2.toFixed(2) + ' m²';
+  document.getElementById('m1_v2').innerText = v2.toFixed(2) + ' m/s';
+  document.getElementById('m1_Q').innerText = (A2 * v2).toFixed(2) + ' m³/s';
+}
+
+function recordLKPD1(row) {
+  const A2 = parseFloat(document.getElementById('sliderA2').value);
+  const Q = parseFloat(document.getElementById('sliderQ1').value);
+  const v2 = Q / A2;
+  document.getElementById('t1_a' + row).value = A2.toFixed(2);
+  document.getElementById('t1_v' + row).value = v2.toFixed(2);
+  document.getElementById('t1_q' + row).value = (A2 * v2).toFixed(2);
+}
+
+// ==================== VIRTUAL LAB 2: BERNOULLI ====================
+let particles2 = Array.from({length: 45}, (_, i) => ({
+  x: (i / 45) * 860,
+  yOffset: (Math.random() - 0.5) * 0.75
+}));
+
+function updateBernoulli() {
+  const Q = parseFloat(document.getElementById('sliderQ2').value);
+  const A2 = parseFloat(document.getElementById('sliderB_A2').value);
+  const rho = parseFloat(document.getElementById('sliderRho').value);
+  const A1 = 2.5;
+  const v1 = Q / A1;
+  const v2 = Q / A2;
+  const P1 = 120000;
+  const E = P1 + 0.5 * rho * v1 * v1;
+  const P2 = Math.max(10000, E - 0.5 * rho * v2 * v2);
+
+  document.getElementById('lblQ2').innerText = Q.toFixed(1) + ' m³/s';
+  document.getElementById('lblB_A2').innerText = A2.toFixed(1) + ' m²';
+  document.getElementById('lblRho').innerText = rho + ' kg/m³';
+
+  document.getElementById('b_A2').innerText = A2.toFixed(2) + ' m²';
+  document.getElementById('b_v2').innerText = v2.toFixed(2) + ' m/s';
+  document.getElementById('b_P2').innerText = (P2 / 1000).toFixed(1) + ' kPa';
+  document.getElementById('b_E').innerText = (E / 1000).toFixed(1) + ' kPa';
+}
+
+function recordLKPD2(row) {
+  const Q = parseFloat(document.getElementById('sliderQ2').value);
+  const A2 = parseFloat(document.getElementById('sliderB_A2').value);
+  const rho = parseFloat(document.getElementById('sliderRho').value);
+  const v1 = Q / 2.5, v2 = Q / A2;
+  const E = 120000 + 0.5 * rho * v1 * v1;
+  const P2 = Math.max(10000, E - 0.5 * rho * v2 * v2);
+  document.getElementById('b2_a' + row).value = A2.toFixed(2);
+  document.getElementById('b2_v' + row).value = v2.toFixed(2);
+  document.getElementById('b2_p' + row).value = (P2 / 1000).toFixed(1);
+  document.getElementById('b2_e' + row).value = (E / 1000).toFixed(1);
+}
+
+function getPipeHalfHeight(x, A2) {
+  const h1 = 62;
+  const h2 = Math.max(18, (A2 / 2.5) * 62);
+  const dist = Math.abs(x - 430);
+  if (dist > 180) return h1;
+  const t = 0.5 * (1 + Math.cos((dist / 180) * Math.PI));
+  return h1 - t * (h1 - h2);
+}
+
+let tAnim = 0;
+function animateLabs() {
+  tAnim += 0.05;
+
+  const m1 = document.getElementById('animModul1');
+  if (m1) {
+    const ctx = m1.getContext('2d');
+    ctx.clearRect(0, 0, 860, 155);
+    ctx.strokeStyle = '#FF2A85'; ctx.lineWidth = 2;
+    ctx.strokeRect(20, 22, 390, 115);
+    ctx.strokeRect(450, 22, 390, 115);
+    ctx.fillStyle = '#FF7EB3'; ctx.font = 'bold 12px sans-serif';
+    ctx.fillText('Simulasi Aliran Laminer (Sejajar & Mulus)', 25, 16);
+    ctx.fillText('Simulasi Aliran Turbulen (Acak & Berpusar)', 455, 16);
+
+    for (let row = 0; row < 5; row++) {
+      const y = 40 + row * 20;
+      ctx.strokeStyle = 'rgba(255, 126, 179, 0.45)';
+      ctx.beginPath(); ctx.moveTo(25, y); ctx.lineTo(405, y); ctx.stroke();
+      const px = 25 + ((tAnim * 45 + row * 30) % 380);
+      ctx.fillStyle = '#00E676';
+      ctx.beginPath(); ctx.arc(px, y, 4, 0, Math.PI * 2); ctx.fill();
+    }
+    for (let i = 0; i < 18; i++) {
+      const px = 455 + ((tAnim * 55 + i * 22) % 380);
+      const py = 80 + Math.sin(tAnim * 2 + i) * 35 + Math.cos(px * 0.04 + i) * 14;
+      ctx.fillStyle = '#FF2A85';
+      ctx.beginPath(); ctx.arc(px, py, 4, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+
+  const m4 = document.getElementById('animModul4');
+  if (m4) {
+    const ctx = m4.getContext('2d');
+    ctx.clearRect(0, 0, 860, 155);
+    ctx.fillStyle = '#FF7EB3'; ctx.font = 'bold 12px sans-serif';
+    ctx.fillText('Simulasi Aliran Udara pada Sayap Pesawat (v_atas > v_bawah  =>  P_atas < P_bawah)', 20, 16);
+
+    ctx.fillStyle = 'rgba(255, 42, 133, 0.25)';
+    ctx.strokeStyle = '#FF2A85'; ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(280, 90);
+    ctx.quadraticCurveTo(380, 44, 560, 90);
+    ctx.quadraticCurveTo(400, 97, 280, 90);
+    ctx.fill(); ctx.stroke();
+
+    for (let i = 0; i < 12; i++) {
+      const xTop = (tAnim * 95 + i * 72) % 860;
+      const arcTop = (xTop > 270 && xTop < 570) ? -22 * Math.sin(((xTop - 270) / 300) * Math.PI) : 0;
+      ctx.fillStyle = '#00E676';
+      ctx.beginPath(); ctx.arc(xTop, 68 + arcTop, 3.5, 0, Math.PI * 2); ctx.fill();
+
+      const xBot = (tAnim * 52 + i * 72) % 860;
+      ctx.fillStyle = '#FF7EB3';
+      ctx.beginPath(); ctx.arc(xBot, 108, 3.5, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.fillStyle = '#00E676'; ctx.fillText('v_atas Cepat (P Kecil)', 365, 38);
+    ctx.fillStyle = '#FF7EB3'; ctx.fillText('v_bawah Lambat (P Besar -> Gaya Angkat ke Atas)', 310, 136);
+  }
+
+  const c1 = document.getElementById('canvasKontinuitas');
+  if (c1) {
+    const ctx = c1.getContext('2d');
+    const Q1 = parseFloat(document.getElementById('sliderQ1').value);
+    const A2_1 = parseFloat(document.getElementById('sliderA2').value);
+    ctx.clearRect(0, 0, 860, 220);
+    drawPipe(ctx, 110, A2_1);
+    particles1.forEach(p => {
+      const h = getPipeHalfHeight(p.x, A2_1);
+      const localA = (h / 62) * 2.5;
+      const v = Q1 / localA;
+      p.x += v * 1.4;
+      if (p.x > 860) p.x = 0;
+      ctx.fillStyle = '#FF7EB3';
+      ctx.beginPath();
+      ctx.arc(p.x, 110 + p.yOffset * (h * 1.6), 4, 0, Math.PI * 2);
+      ctx.fill();
+    });
+  }
+
+  const c2 = document.getElementById('canvasBernoulli');
+  if (c2) {
+    const ctx = c2.getContext('2d');
+    const Q2 = parseFloat(document.getElementById('sliderQ2').value);
+    const A2_2 = parseFloat(document.getElementById('sliderB_A2').value);
+    const rho = parseFloat(document.getElementById('sliderRho').value);
+    ctx.clearRect(0, 0, 860, 220);
+    drawPipe(ctx, 145, A2_2);
+
+    [150, 430, 710].forEach((tx, idx) => {
+      const hPipe = getPipeHalfHeight(tx, A2_2);
+      const localA = (hPipe / 62) * 2.5;
+      const v = Q2 / localA;
+      const v1 = Q2 / 2.5;
+      const E = 120000 + 0.5 * rho * v1 * v1;
+      const P = Math.max(10000, E - 0.5 * rho * v * v);
+      const colH = Math.min(68, Math.max(10, (P / 140000) * 64));
+      const pipeTop = 145 - hPipe;
+
+      ctx.strokeStyle = '#FF7EB3';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(tx - 10, pipeTop - 70, 20, 70);
+      ctx.fillStyle = 'rgba(255, 42, 133, 0.78)';
+      ctx.fillRect(tx - 9, pipeTop - colH, 18, colH);
+      ctx.fillStyle = '#fff';
+      ctx.font = '11px sans-serif';
+      ctx.fillText('P' + (idx + 1), tx - 7, pipeTop - 75);
+    });
+
+    particles2.forEach(p => {
+      const h = getPipeHalfHeight(p.x, A2_2);
+      const localA = (h / 62) * 2.5;
+      const v = Q2 / localA;
+      p.x += v * 1.4;
+      if (p.x > 860) p.x = 0;
+      ctx.fillStyle = '#00E676';
+      ctx.beginPath();
+      ctx.arc(p.x, 145 + p.yOffset * (h * 1.6), 4, 0, Math.PI * 2);
+      ctx.fill();
+    });
+  }
+  requestAnimationFrame(animateLabs);
+}
+
+function drawPipe(ctx, centerY, A2) {
+  ctx.fillStyle = 'rgba(255, 42, 133, 0.14)';
+  ctx.strokeStyle = '#FF2A85';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  for (let x = 0; x <= 860; x += 10) {
+    const y = centerY - getPipeHalfHeight(x, A2);
+    if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }
+  for (let x = 860; x >= 0; x -= 10) {
+    const y = centerY + getPipeHalfHeight(x, A2);
+    ctx.lineTo(x, y);
+  }
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+}
+
+// ==================== LKPD 3 & 4 ====================
+const lkpd3Data = [
+  { q: "1. Dalam hukum kontinuitas, luas penampang dikalikan dengan _________ selalu konstan.", a: ["kecepatan", "kelajuan"] },
+  { q: "2. Hukum Bernoulli menjelaskan hubungan antara tekanan, kecepatan, dan _________.", a: ["ketinggian", "energi potensial"] },
+  { q: "3. Saat fluida bergerak dalam pipa yang menyempit, kecepatannya akan _________.", a: ["bertambah", "meningkat", "membesar"] },
+  { q: "4. Jika kecepatan fluida meningkat, maka tekanannya akan _________.", a: ["menurun", "berkurang", "mengecil"] },
+  { q: "5. Fluida ideal tidak mengalami _________ dan dianggap tidak termampatkan.", a: ["gesekan", "viskositas"] },
+  { q: "6. Semakin kecil luas penampang suatu pipa, maka kecepatan fluida akan semakin _________.", a: ["besar", "cepat", "tinggi"] },
+  { q: "7. Tekanan, kecepatan, dan ketinggian dalam fluida berkaitan melalui hukum _________.", a: ["bernoulli"] },
+  { q: "8. Hukum kontinuitas berlaku pada fluida yang mengalir secara _________ dan stabil.", a: ["tunak", "laminer", "stasioner"] },
+  { q: "9. Semakin tinggi letak suatu titik dalam aliran fluida, maka tekanannya akan semakin _________.", a: ["kecil", "rendah"] },
+  { q: "10. Fluida dinamis adalah fluida yang sedang _________.", a: ["mengalir", "bergerak"] }
+];
+
+function renderLKPD3() {
+  document.getElementById('lkpd3Container').innerHTML = lkpd3Data.map((item, i) => `
+    <div class="q-item">
+      <div>${item.q}</div>
+      <input type="text" id="l3_${i}" placeholder="Ketik jawabanmu...">
+      <div id="fb_l3_${i}" class="feedback"></div>
+    </div>
+  `).join('');
+}
+
+function cekLKPD3() {
+  let benar = 0;
+  lkpd3Data.forEach((item, i) => {
+    const val = document.getElementById('l3_' + i).value.trim().toLowerCase();
+    const fb = document.getElementById('fb_l3_' + i);
+    if (item.a.some(ans => val.includes(ans))) {
+      benar++;
+      fb.innerHTML = '<span class="correct">✓ Tepat!</span>';
+    } else {
+      fb.innerHTML = '<span class="wrong">✗ Belum tepat. Kata kunci: ' + item.a[0] + '</span>';
+    }
+  });
+  document.getElementById('skorLKPD3').innerHTML = `Skor LKPD 3: ${benar} / 10 (${benar * 10} poin)`;
+}
+
+const lkpd4Data = [
+  { term: "1. Debit", ans: "B" },
+  { term: "2. Hukum Bernoulli", ans: "E" },
+  { term: "3. Kontinuitas", ans: "C" },
+  { term: "4. Fluida Ideal", ans: "D" },
+  { term: "5. Energi Fluida", ans: "A" }
+];
+
+function renderLKPD4() {
+  const opts = `
+    <option value="">-- Pilih Pasangan Definisi --</option>
+    <option value="A">A. Energi total fluida dalam aliran</option>
+    <option value="B">B. Volume fluida tiap satuan waktu</option>
+    <option value="C">C. Produk A × v tetap dalam aliran</option>
+    <option value="D">D. Tidak memiliki viskositas, tidak termampatkan</option>
+    <option value="E">E. Tekanan turun saat kecepatan naik</option>
+  `;
+  document.getElementById('lkpd4Container').innerHTML = lkpd4Data.map((item, i) => `
+    <div class="q-item grid-2" style="align-items:center;">
+      <strong>${item.term}</strong>
+      <select id="l4_${i}">${opts}</select>
+    </div>
+  `).join('');
+}
+
+function cekLKPD4() {
+  let benar = 0;
+  lkpd4Data.forEach((item, i) => {
+    if (document.getElementById('l4_' + i).value === item.ans) benar++;
+  });
+  document.getElementById('skorLKPD4').innerHTML = `Skor LKPD 4: ${benar} / 5 (${benar * 20} poin)`;
+}
+
+// ==================== EVALUASI AKHIR (15 PG + 10 ESAI) ====================
+const pgData = [
+  { q: "1. Berikut ini yang bukan merupakan ciri-ciri fluida ideal dalam kajian fluida dinamis adalah ....", opts: ["A. Tidak termampatkan (massa jenis tetap)", "B. Tidak mengalami gesekan internal (viskositas nol)", "C. Alirannya tunak dan tidak berotasi", "D. Memiliki gesekan besar antara fluida dan dinding pipa", "E. Mengikuti garis arus yang mulus"], ans: 3, exp: "Fluida ideal bersifat non-viskos (tidak mengalami gesekan)." },
+  { q: "2. Aliran fluida yang bergerak mulus mengikuti lapisan-lapisan sejajar tanpa saling berpotongan disebut aliran ....", opts: ["A. Turbulen", "B. Laminer", "C. Rotasional", "D. Kompresibel", "E. Stasioner"], ans: 1, exp: "Aliran mulus berlapis-lapis sejajar disebut aliran laminer." },
+  { q: "3. Air mengalir melalui pipa dengan luas penampang 20 cm² dan kelajuan 3 m/s. Debit aliran air tersebut adalah ....", opts: ["A. 6 × 10⁻² m³/s", "B. 6 × 10⁻³ m³/s", "C. 6 × 10⁻⁴ m³/s", "D. 1,5 × 10⁻³ m³/s", "E. 1,5 × 10⁻⁴ m³/s"], ans: 1, exp: "Q = A·v = (20 × 10⁻⁴ m²)(3 m/s) = 6 × 10⁻³ m³/s." },
+  { q: "4. Sebuah pipa silindris memiliki perbandingan diameter d₁ : d₂ = 3 : 1. Jika kelajuan air pada penampang besar 2 m/s, kelajuan pada penampang kecil adalah ....", opts: ["A. 6 m/s", "B. 9 m/s", "C. 12 m/s", "D. 18 m/s", "E. 24 m/s"], ans: 3, exp: "v₂ = (d₁/d₂)² · v₁ = 3² × 2 = 18 m/s." },
+  { q: "5. Berdasarkan Asas Kontinuitas, jika luas penampang pipa diperkecil menjadi seperempatnya, maka kelajuan aliran fluida menjadi ....", opts: ["A. Seperempat kali semula", "B. Setengah kali semula", "C. Dua kali semula", "D. Empat kali semula", "E. Delapan kali semula"], ans: 3, exp: "v₂ = (A₁ / ¼A₁) · v₁ = 4 v₁." },
+  { q: "6. Ketika air mengalir dari bagian pipa yang lebar menuju bagian yang menyempit pada aliran tunak, maka debit alirannya ....", opts: ["A. Bertambah besar", "B. Berkurang kecil", "C. Tetap sama (konstan)", "D. Menjadi nol", "E. Berubah secara acak"], ans: 2, exp: "Berdasarkan Asas Kontinuitas Q₁ = Q₂, debit selalu tetap." },
+  { q: "7. Menurut Asas Bernoulli pada pipa mendatar, bagian pipa dengan kelajuan aliran fluida paling besar akan memiliki tekanan statis yang ....", opts: ["A. Paling besar", "B. Paling kecil", "C. Sama dengan tekanan atmosfer", "D. Selalu nol", "E. Berbanding lurus dengan luas"], ans: 1, exp: "Kelajuan besar menghasilkan tekanan statis paling kecil." },
+  { q: "8. Penumpang kereta api di stasiun diimbau berdiri di belakang garis kuning aman saat kereta cepat melintas karena ....", opts: ["A. Kelajuan udara di celah kereta–penumpang besar sehingga tekanannya turun dan mendorong ke arah kereta", "B. Tekanan udara di dekat kereta sangat besar", "C. Gaya gravitasi kereta menarik penumpang", "D. Kecepatan udara di belakang penumpang lebih kecil", "E. Tidak ada pengaruh tekanan udara"], ans: 0, exp: "Udara cepat di celah kereta menurunkan tekanan sehingga tekanan luar mendorong penumpang." },
+  { q: "9. Tangki terbuka berisi air setinggi 5 m. Pada ketinggian 1,8 m dari dasar terdapat lubang bocor kecil (g = 10 m/s²). Kelajuan pancaran air adalah ....", opts: ["A. 4 m/s", "B. 6 m/s", "C. 8 m/s", "D. 10 m/s", "E. 12 m/s"], ans: 2, exp: "h = 5 - 1,8 = 3,2 m; v = √(2·10·3,2) = √64 = 8 m/s." },
+  { q: "10. Jika lubang kebocoran pada tangki air terbuka berada tepat di tengah tinggi air (h = h₂ = H/2), jarak pancaran mendatar maksimum di tanah adalah ....", opts: ["A. ½ H", "B. H", "C. 1,5 H", "D. 2 H", "E. 4 H"], ans: 1, exp: "x = 2√((H/2)(H/2)) = 2(H/2) = H." },
+  { q: "11. Venturimeter tanpa manometer memiliki A₁ = 25 cm² dan A₂ = 5 cm². Jika selisih tinggi air 15 cm (g = 10 m/s²), kelajuan air pada penampang besar adalah ....", opts: ["A. 0,25 m/s", "B. 0,35 m/s", "C. 0,50 m/s", "D. 0,75 m/s", "E. 1,00 m/s"], ans: 1, exp: "v₁ = 5·√(2·10·0,15 / (625 - 25)) = 5·√(3/600) ≈ 0,35 m/s." },
+  { q: "12. Tabung pitot digunakan untuk mengukur kelajuan aliran gas berdasarkan prinsip ....", opts: ["A. Perbedaan ketinggian zat cair pada tangki terbuka", "B. Perubahan tekanan akibat aliran udara yang dihentikan di titik stagnasi", "C. Penyempitan luas penampang pipa mendatar", "D. Gaya apung zat cair", "E. Hukum Pascal"], ans: 1, exp: "Tabung pitot mengukur perbedaan tekanan stagnasi dan tekanan statis." },
+  { q: "13. Sayap pesawat terbang (airfoil) dirancang melengkung di bagian atas agar udara mengalir lebih cepat di atas sayap (v_atas > v_bawah). Akibatnya ....", opts: ["A. Tekanan di atas sayap lebih besar", "B. Tekanan di atas sayap lebih kecil daripada di bawah sayap sehingga timbul gaya angkat ke atas", "C. Gaya angkat sayap bernilai nol", "D. Massa jenis udara di atas sayap membesar", "E. Pesawat terdorong ke bawah"], ans: 1, exp: "v_atas > v_bawah menyebabkan P_atas < P_bawah sehingga timbul gaya angkat." },
+  { q: "14. Sayap pesawat luas total 60 m². Jika v_atas = 250 m/s dan v_bawah = 200 m/s (ρ = 1,2 kg/m³), besar gaya angkat sayap adalah ....", opts: ["A. 405 kN", "B. 540 kN", "C. 675 kN", "D. 810 kN", "E. 900 kN"], ans: 3, exp: "F = ½(1,2)(250² - 200²)(60) = 0,6 × 22.500 × 60 = 810.000 N = 810 kN." },
+  { q: "15. Prinsip kerja alat penyemprot parfum atau obat nyamuk sederhana adalah ....", opts: ["A. Menekan cairan dari atas", "B. Tiupan udara cepat di atas ujung pipa vertikal menurunkan tekanan sehingga cairan terdorong naik dan menyembur", "C. Memanaskan cairan hingga menguap", "D. Memanfaatkan gaya magnet", "E. Menggunakan pompa hidrolik"], ans: 1, exp: "Tiupan udara cepat menurunkan tekanan nosel sehingga tekanan atmosfer mendorong cairan naik." }
+];
+
+function renderPG() {
+  document.getElementById('pgContainer').innerHTML = pgData.map((item, idx) => `
+    <div class="q-item">
+      <div style="font-weight:600; margin-bottom:6px;">${item.q}</div>
+      ${item.opts.map((opt, oIdx) => `
+        <label class="opt-label"><input type="radio" name="pg_${idx}" value="${oIdx}" onchange="onJawabSoal(${idx + 1})"> ${opt}</label>
+      `).join('')}
+      <div id="fb_pg_${idx}" class="feedback"></div>
+    </div>
+  `).join('');
+}
+
+function hitungStatistik() {
+  let terjawab = 0, benar = 0, salah = 0, listBenar = [];
+  pgData.forEach((item, idx) => {
+    const sel = document.querySelector(`input[name="pg_${idx}"]:checked`);
+    if (sel) {
+      terjawab++;
+      if (parseInt(sel.value) === item.ans) {
+        benar++;
+        listBenar.push(idx + 1);
+      } else {
+        salah++;
+      }
+    }
+  });
+  const skor = Math.round((benar / pgData.length) * 100);
+  return { terjawab, benar, salah, skor, nomorBenar: listBenar.length ? listBenar.join(", ") : "-" };
+}
+
+function onJawabSoal(noSoal) {
+  kirimProgress("Mengerjakan", "Soal " + noSoal + "/" + pgData.length);
+}
+
+function selesaiEvaluasi() {
+  const st = hitungStatistik();
+  pgData.forEach((item, idx) => {
+    const sel = document.querySelector(`input[name="pg_${idx}"]:checked`);
+    const fb = document.getElementById('fb_pg_' + idx);
+    if (sel && parseInt(sel.value) === item.ans) {
+      fb.innerHTML = `<span class="correct">✓ Benar!</span> <span style="color:var(--text-muted)">${item.exp}</span>`;
+    } else {
+      fb.innerHTML = `<span class="wrong">✗ Kurang tepat.</span> <span style="color:var(--text-muted)">${item.exp}</span>`;
+    }
+  });
+  document.getElementById('skorPG').innerHTML = `Skor Akhir: ${st.benar} / 15 Benar (Nilai: ${st.skor})`;
+  kirimProgress("Selesai", "Soal " + pgData.length + "/" + pgData.length);
+}
+
+function kirimProgress(status, posisiSoal) {
+  if (!WEB_APP_URL.startsWith("http")) return;
+  const st = hitungStatistik();
+  const now = new Date().toLocaleString("id-ID", { dateStyle: "short", timeStyle: "short" });
+  const payload = {
+    sessionId: SESSION_ID,
+    waktuUpdate: now,
+    nama: document.getElementById("namaSiswa").value.trim() || "Siswa Tanpa Nama",
+    kelas: document.getElementById("kelasSiswa").value.trim() || "Kelas XI",
+    status: status,
+    posisiSoal: posisiSoal,
+    terjawab: st.terjawab,
+    benar: st.benar,
+    salah: st.salah,
+    skor: st.skor,
+    nomorBenar: st.nomorBenar
+  };
+  document.getElementById("syncStatus").innerText = "● Menyinkronkan (" + status + ")...";
+  fetch(WEB_APP_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload)
+  }).then(() => {
+    document.getElementById("syncStatus").innerText = "● Tersimpan ke Sheets (" + now + ")";
+  });
+}
+
+const esaiData = [
+  { q: "16. Jelaskan empat karakteristik fluida ideal dan mengapa asumsi fluida ideal digunakan dalam analisis awal fluida dinamis!", k: "1) Tidak kompresibel (ρ konstan), 2) Non-viskos (tanpa gesekan), 3) Tunak/stasioner, 4) Irrotational. Digunakan untuk menyederhanakan analisis matematis agar hukum kekekalan massa dan energi berlaku eksak." },
+  { q: "17. Bedakan secara jelas karakteristik aliran laminer dan aliran turbulen beserta masing-masing satu contoh!", k: "Laminer: mengalir mulus berlapis sejajar tanpa pusaran (contoh: air keran dibuka pelan). Turbulen: aliran acak membentuk pusaran/vorteks (contoh: jeram sungai berbatu)." },
+  { q: "18. Selang air berdiameter 2 cm mengalirkan air dengan kelajuan 4 m/s. Hitung debit aliran (m³/s dan L/s) serta kelajuan jika ujung dipersempit menjadi diameter 1 cm!", k: "A₁ = 3,14×10⁻⁴ m²; Q = 1,256×10⁻³ m³/s = 1,256 L/s; v₂ = (2/1)² × 4 = 16 m/s." },
+  { q: "19. Mengapa banyak siswa mengalami miskonsepsi bahwa debit aliran mengecil ketika fluida melewati bagian pipa yang menyempit?", k: "Karena mengira penyempitan mengurangi volume per detik. Padahal menurut kekekalan massa (Q₁ = Q₂ = A·v), pengecilan luas A dikompensasi kenaikan kelajuan v sehingga debit konstan." },
+  { q: "20. Turunkan secara singkat persamaan Hukum Bernoulli dari konsep usaha dan perubahan energi mekanik fluida!", k: "W = (P₁ - P₂)ΔV = ΔEK + ΔEP = ½ρΔV(v₂² - v₁²) + ρgΔV(h₂ - h₁). Bagi dengan ΔV sehingga diperoleh P₁ + ½ρv₁² + ρgh₁ = P₂ + ½ρv₂² + ρgh₂." },
+  { q: "21. Pipa air lantai dasar (v₁ = 3 m/s, P₁ = 2,5×10⁵ Pa) menyempit (A₁:A₂ = 2:1) dan naik setinggi 5 m ke lantai dua (ρ = 1000 kg/m³, g = 10 m/s²). Hitung tekanan P₂!", k: "v₂ = 2 × 3 = 6 m/s. P₂ = 250.000 + ½(1000)(9 - 36) - 1000(10)(5) = 250.000 - 13.500 - 50.000 = 186.500 Pa (1,865×10⁵ Pa)." },
+  { q: "22. Tangki air terbuka berisi air setinggi 6 m. Lubang bocor kecil dibuat pada ketinggian 1,5 m dari dasar (g = 10 m/s²). Hitung: (a) kelajuan pancaran, (b) jarak pancaran mendatar!", k: "h = 6 - 1,5 = 4,5 m. (a) v = √(2·10·4,5) = √90 ≈ 9,49 m/s. (b) x = 2√(4,5 × 1,5) = 2√6,75 ≈ 5,20 m." },
+  { q: "23. Air mengalir melalui venturimeter tanpa manometer dengan A₁ = 50 cm² dan A₂ = 10 cm². Jika beda tinggi air manometer 20 cm (g = 10 m/s²), hitung v₁!", k: "v₁ = 10 · √(2·10·0,20 / (2500 - 100)) = 10 · √(4/2400) ≈ 0,41 m/s." },
+  { q: "24. Pesawat terbang memiliki luas total sayap 50 m². Kelajuan udara atas 220 m/s dan bawah 180 m/s (ρ = 1,2 kg/m³). Hitung gaya angkat sayap!", k: "F = ½(1,2)(220² - 180²)(50) = 0,6 × 16.000 × 50 = 480.000 N = 480 kN." },
+  { q: "25. Rancang langkah singkat proyek rekayasa Venturi sprayer dan jelaskan prinsip kerjanya!", k: "Botol berisi cairan ditutup rapat dengan sedotan vertikal tercelup cairan dan sedotan mendatar di atas ujungnya. Tiupan udara cepat menurunkan tekanan nosel sehingga tekanan atmosfer botol mendorong cairan naik dan menyembur." }
+];
+
+function renderEsai() {
+  document.getElementById('esaiContainer').innerHTML = esaiData.map((item, idx) => `
+    <div class="q-item">
+      <div style="font-weight:600;">${item.q}</div>
+      <textarea rows="2" placeholder="Tuliskan jawaban uraianmu di sini..."></textarea>
+      <button class="btn-outline" style="margin-top:6px;" onclick="document.getElementById('k_esai_${idx}').style.display='block'">Lihat Kunci Pembahasan</button>
+      <div id="k_esai_${idx}" style="display:none; margin-top:6px; padding:8px; background:#111118; border-radius:6px; font-size:0.84rem; color:var(--pink-neon);">
+        <strong>Pembahasan:</strong> ${item.k}
+      </div>
+    </div>
+  `).join('');
+}
+
+updateKontinuitas();
+updateBernoulli();
+renderLKPD3();
+renderLKPD4();
+renderPG();
+renderEsai();
+animateLabs();
+</script>
+</body>
+</html>
