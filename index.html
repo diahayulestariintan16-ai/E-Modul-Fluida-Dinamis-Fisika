@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>E-Modul & Virtual Lab Fluida Dinamis — Intan Diah Ayu Lestari</title>
+<title>VClass & E-Modul Fluida Dinamis — Intan Diah Ayu Lestari</title>
 <script>
 window.MathJax = {
   tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] },
@@ -20,9 +20,46 @@ window.MathJax = {
   }
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
   body { background: var(--bg-main); color: var(--text-main); line-height: 1.65; padding-bottom: 50px; }
+
+  /* PORTAL / ROLE GATE OVERLAY */
+  .portal-overlay {
+    position: fixed; inset: 0; z-index: 9999;
+    background: radial-gradient(circle at top, #2B0A1D 0%, #09090D 75%);
+    display: flex; align-items: center; justify-content: center; padding: 16px; overflow-y: auto;
+  }
+  .portal-box {
+    max-width: 780px; width: 100%; background: var(--bg-card);
+    border: 1.5px solid var(--pink-hot); border-radius: 18px; padding: 26px 22px;
+    box-shadow: 0 12px 45px rgba(255, 42, 133, 0.32); animation: fadeIn 0.3s ease;
+  }
+  .portal-header { text-align: center; margin-bottom: 20px; }
+  .portal-header h2 { font-size: 1.45rem; color: #fff; margin-top: 6px; }
+  .portal-header h2 span { color: var(--pink-neon); }
+  .portal-header p { font-size: 0.86rem; color: var(--text-muted); margin-top: 4px; }
+  .role-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+  .role-card {
+    background: var(--bg-soft); border: 1px solid var(--border-pink);
+    border-radius: 14px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .role-card h3 { color: var(--pink-neon); font-size: 1.08rem; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+  .role-card p { font-size: 0.83rem; color: var(--text-muted); margin-bottom: 12px; }
+  .role-err { color: #FF5252; font-size: 0.8rem; margin-top: 6px; font-weight: 600; min-height: 18px; }
+
+  /* USER BAR */
+  .vclass-bar {
+    background: #14141F; border-bottom: 1px solid var(--border-pink);
+    padding: 8px 16px; display: flex; flex-wrap: wrap; justify-content: space-between;
+    align-items: center; gap: 8px; font-size: 0.82rem;
+  }
+  .role-badge {
+    padding: 3px 10px; border-radius: 99px; font-weight: 700; font-size: 0.75rem;
+    background: var(--pink-soft); color: var(--pink-neon); border: 1px solid var(--pink-hot);
+  }
+  .role-badge.guru { background: rgba(0, 230, 118, 0.16); color: var(--success); border-color: var(--success); }
+
   header {
     background: linear-gradient(135deg, #12121A 0%, #2F0B1F 100%);
-    border-bottom: 2px solid var(--pink-hot); padding: 24px 16px; text-align: center;
+    border-bottom: 2px solid var(--pink-hot); padding: 22px 16px; text-align: center;
     box-shadow: 0 4px 25px rgba(255, 42, 133, 0.25);
   }
   .badge { display: inline-block; background: var(--pink-hot); color: #fff; font-size: 11px; font-weight: 700; padding: 4px 14px; border-radius: 99px; letter-spacing: 0.8px; text-transform: uppercase; margin-bottom: 8px; }
@@ -30,11 +67,15 @@ window.MathJax = {
   header h1 span { color: var(--pink-neon); }
   header p { font-size: 0.88rem; color: var(--text-muted); margin-top: 4px; }
   .sync-pill { display: inline-block; margin-top: 8px; font-size: 11px; padding: 4px 12px; border-radius: 99px; background: rgba(0, 230, 118, 0.14); color: var(--success); border: 1px solid rgba(0, 230, 118, 0.4); font-weight: 600; }
+
   nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; padding: 12px; background: #12121A; position: sticky; top: 0; z-index: 100; border-bottom: 1px solid var(--border-pink); }
   .tab-btn { background: var(--bg-card); color: var(--text-muted); border: 1px solid var(--border-pink); padding: 8px 13px; border-radius: 10px; font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: all 0.2s ease; }
   .tab-btn:hover { border-color: var(--pink-neon); color: #fff; }
   .tab-btn.active { background: linear-gradient(135deg, var(--pink-hot), #D81B60); color: #fff; border-color: var(--pink-neon); box-shadow: 0 0 14px rgba(255, 42, 133, 0.5); }
-  .container { max-width: 1000px; margin: 18px auto; padding: 0 14px; }
+  .tab-btn.guru-tab { border-color: var(--success); color: var(--success); }
+  .tab-btn.guru-tab.active { background: linear-gradient(135deg, #00C853, #009624); color: #09090D; border-color: #69F0AE; box-shadow: 0 0 14px rgba(0, 230, 118, 0.45); }
+
+  .container { max-width: 1020px; margin: 18px auto; padding: 0 14px; }
   .section { display: none; animation: fadeIn 0.25s ease; }
   .section.active { display: block; }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
@@ -48,6 +89,7 @@ window.MathJax = {
   ul, ol { margin-left: 20px; color: var(--text-muted); }
   li { margin-bottom: 6px; }
   strong { color: #fff; }
+
   .media-grid { display: grid; grid-template-columns: 1fr 165px; gap: 14px; margin: 12px 0; align-items: stretch; }
   @media (max-width: 680px) { .media-grid { grid-template-columns: 1fr; } }
   .video-wrap { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 12px; border: 1px solid var(--pink-hot); background: #000; }
@@ -56,14 +98,24 @@ window.MathJax = {
   .qr-box img { width: 115px; height: 115px; border-radius: 8px; border: 2px solid var(--pink-neon); background: #fff; padding: 4px; margin-bottom: 8px; }
   .qr-box span { font-size: 0.74rem; color: var(--pink-neon); font-weight: 700; line-height: 1.3; }
   .qr-box a { margin-top: 6px; font-size: 0.72rem; color: var(--text-muted); text-decoration: underline; }
+
   .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
   .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
-  input[type="text"], textarea, select { width: 100%; background: var(--bg-soft); border: 1px solid var(--border-pink); color: #fff; padding: 8px 10px; border-radius: 8px; font-size: 0.9rem; margin-top: 4px; }
+  input[type="text"], input[type="password"], textarea, select { width: 100%; background: var(--bg-soft); border: 1px solid var(--border-pink); color: #fff; padding: 8px 10px; border-radius: 8px; font-size: 0.9rem; margin-top: 4px; }
   input:focus, textarea:focus, select:focus { outline: none; border-color: var(--pink-hot); box-shadow: 0 0 8px rgba(255, 42, 133, 0.35); }
   .btn { background: linear-gradient(135deg, var(--pink-hot), #C2185B); color: #fff; border: none; padding: 9px 16px; border-radius: 8px; font-weight: 700; font-size: 0.85rem; cursor: pointer; transition: 0.2s; }
   .btn:hover { filter: brightness(1.12); transform: translateY(-1px); }
+  .btn-green { background: linear-gradient(135deg, #00E676, #00B248); color: #09090D; border: none; padding: 9px 16px; border-radius: 8px; font-weight: 800; font-size: 0.85rem; cursor: pointer; transition: 0.2s; }
+  .btn-green:hover { filter: brightness(1.08); transform: translateY(-1px); }
   .btn-outline { background: transparent; border: 1px solid var(--pink-neon); color: var(--pink-neon); padding: 7px 12px; border-radius: 8px; font-weight: 600; font-size: 0.82rem; cursor: pointer; text-decoration: none; display: inline-block; }
   .btn-outline:hover { background: var(--pink-soft); color: #fff; }
+
+  .sheets-frame-wrap {
+    width: 100%; height: 520px; border: 2px solid var(--success); border-radius: 12px;
+    overflow: hidden; background: #fff; margin-top: 12px;
+  }
+  .sheets-frame-wrap iframe { width: 100%; height: 100%; border: 0; }
+
   canvas { width: 100%; height: 220px; background: #09090D; border: 1px solid var(--pink-hot); border-radius: 12px; display: block; margin: 10px 0; }
   .anim-canvas { height: 155px; }
   .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; background: var(--bg-soft); padding: 12px; border-radius: 10px; }
@@ -84,7 +136,7 @@ window.MathJax = {
   .feedback { margin-top: 6px; font-size: 0.84rem; font-weight: 600; }
   .correct { color: var(--success); } .wrong { color: #FF5252; }
   @media print {
-    nav, .btn, .btn-outline, input[type="range"] { display: none !important; }
+    nav, .btn, .btn-green, .btn-outline, input[type="range"], .portal-overlay, .vclass-bar { display: none !important; }
     body, .card { background: #fff !important; color: #000 !important; border-color: #ccc !important; }
     .section { display: block !important; }
     h1, h2, h3, strong, .val { color: #C2185B !important; }
@@ -93,15 +145,80 @@ window.MathJax = {
 </head>
 <body>
 
+<!-- PORTAL GERBANG MASUK VCLASS (SISWA & GURU) -->
+<div id="portalOverlay" class="portal-overlay">
+  <div class="portal-box">
+    <div class="portal-header">
+      <div class="badge">VClass Fisika • SMA/MA Kelas XI • Kurikulum Merdeka</div>
+      <h2>Portal Pembelajaran <span>Fluida Dinamis</span></h2>
+      <p>Silakan pilih peran akses Anda untuk masuk ke ruang kelas virtual atau dashboard monitoring guru.</p>
+    </div>
+
+    <div class="role-grid">
+      <!-- KARTU LOGIN SISWA -->
+      <div class="role-card">
+        <div>
+          <h3>🎓 Masuk Sebagai Siswa</h3>
+          <p>Akses E-Modul interaktif, simulasi Virtual Lab, LKPD 1–4, dan Evaluasi Akhir dengan perekaman nilai otomatis.</p>
+          <div style="margin-bottom:8px;">
+            <label style="font-size:0.8rem; color:var(--text-muted);">Nama Lengkap Siswa *</label>
+            <input type="text" id="loginNamaSiswa" placeholder="Contoh: Siti Rahmawati">
+          </div>
+          <div style="margin-bottom:8px;">
+            <label style="font-size:0.8rem; color:var(--text-muted);">Kelas *</label>
+            <input type="text" id="loginKelasSiswa" placeholder="Contoh: XI IPA 1">
+          </div>
+          <div>
+            <label style="font-size:0.8rem; color:var(--text-muted);">Kelompok (Opsional)</label>
+            <input type="text" id="loginKelompokSiswa" placeholder="Contoh: Kelompok Bernoulli">
+          </div>
+          <div id="errSiswa" class="role-err"></div>
+        </div>
+        <button class="btn" style="width:100%; margin-top:8px;" onclick="masukSiswa()">Masuk Kelas Siswa →</button>
+      </div>
+
+      <!-- KARTU LOGIN GURU -->
+      <div class="role-card" style="border-color: rgba(0, 230, 118, 0.45);">
+        <div>
+          <h3 style="color: var(--success);">👩‍🏫 Masuk Sebagai Guru</h3>
+          <p>Pantau rekap jawaban & nilai siswa secara <strong>Real-Time (Live Spreadsheets)</strong>, panduan perangkat ajar, dan kunci jawaban lengkap.</p>
+          <div style="margin-bottom:8px;">
+            <label style="font-size:0.8rem; color:var(--text-muted);">Nama Guru (Opsional)</label>
+            <input type="text" id="loginNamaGuru" placeholder="Contoh: Intan Diah Ayu Lestari, S.Pd.">
+          </div>
+          <div>
+            <label style="font-size:0.8rem; color:var(--text-muted);">PIN Akses Guru *</label>
+            <input type="password" id="loginPinGuru" placeholder="Masukkan PIN Guru..." onkeydown="if(event.key==='Enter') masukGuru()">
+          </div>
+          <div id="errGuru" class="role-err"></div>
+        </div>
+        <button class="btn-green" style="width:100%; margin-top:8px;" onclick="masukGuru()">Buka Dashboard Guru →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BAR STATUS PENGGUNA AKTIF -->
+<div class="vclass-bar">
+  <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+    <span class="role-badge" id="activeRoleBadge">Peran: Tamu</span>
+    <span id="activeUserInfo" style="color:var(--text-muted);">Belum masuk portal</span>
+  </div>
+  <div style="display:flex; gap:8px;">
+    <button class="btn-outline" style="padding:4px 10px; font-size:0.78rem;" onclick="bukaPortal()">⇄ Ganti Peran / Keluar</button>
+  </div>
+</div>
+
 <header>
-  <div class="badge">E-Modul Interaktif & LKPD Fisika SMA/MA Kelas XI • Kurikulum Merdeka</div>
+  <div class="badge">VClass & E-Modul Interaktif Fisika SMA/MA Kelas XI • Kurikulum Merdeka</div>
   <h1>FLUIDA DINAMIS <span>ITU SERU!</span></h1>
   <p>Gerakan Air yang Penuh Misteri dan Manfaat! • Penulis: Intan Diah Ayu Lestari (Magister Pendidikan Fisika, Universitas Lampung)</p>
   <div class="sync-pill" id="syncStatus">● Sesi Aktif: Siap Belajar</div>
 </header>
 
 <nav>
-  <button class="tab-btn active" onclick="showTab('pendahuluan', this)">1. Identitas & CP-TP-ATP</button>
+  <button class="tab-btn guru-tab" id="btnTabGuru" style="display:none;" onclick="showTab('dashboardGuru', this)">★ Dashboard Guru (Live)</button>
+  <button class="tab-btn active" id="btnTabPendahuluan" onclick="showTab('pendahuluan', this)">1. Identitas & CP-TP-ATP</button>
   <button class="tab-btn" onclick="showTab('peta', this)">2. Peta Konsep & Glosarium</button>
   <button class="tab-btn" onclick="showTab('materi', this)">3. Modul 1–4 & Video</button>
   <button class="tab-btn" onclick="showTab('lkpd1', this)">4. Virtual Lab & LKPD 1</button>
@@ -112,6 +229,56 @@ window.MathJax = {
 
 <div class="container">
 
+  <!-- TAB KHUSUS GURU: DASHBOARD MONITORING & KUNCI JAWABAN -->
+  <div id="dashboardGuru" class="section">
+    <div class="card" style="border-color: var(--success);">
+      <h2 style="color:var(--success); border-left-color:var(--success);">Monitoring Live Spreadsheets Jawaban & Nilai Siswa</h2>
+      <p style="color:var(--text-muted); font-size:0.88rem;">Data progres siswa (Nama, Kelas, Status Pengerjaan, Jumlah Benar, Skor Akhir) terekam otomatis secara <em>real-time</em> di Google Sheets di bawah ini.</p>
+      <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn-green" onclick="refreshSheets()">↻ Refresh Tabel Live</button>
+        <a class="btn-outline" href="https://docs.google.com/spreadsheets/d/1owQTAaVx4WGeBhLsj7qUmEtxKv-ZD5bWQWMIX1YGbUM/edit?gid=0#gid=0" target="_blank" rel="noopener">Buka Google Sheets Fullscreen ↗</a>
+        <button class="btn-outline" onclick="showTab('pendahuluan', document.getElementById('btnTabPendahuluan'))">Pratinjau Tampilan Siswa</button>
+      </div>
+      <div class="sheets-frame-wrap">
+        <iframe id="liveSheetsIframe" src="https://docs.google.com/spreadsheets/d/1owQTAaVx4WGeBhLsj7qUmEtxKv-ZD5bWQWMIX1YGbUM/edit?usp=sharing&rm=minimal" title="Live Spreadsheets Jawaban Siswa"></iframe>
+      </div>
+      <p style="font-size:0.78rem; color:var(--text-muted); margin-top:8px;">*Tips: Jika tabel belum muncul di dalam kotak, pastikan setelan <strong>Bagikan (Share)</strong> di Google Sheets Anda diatur ke <em>"Siapa saja yang memiliki link dapat melihat (Viewer)"</em>.</p>
+    </div>
+
+    <div class="card">
+      <h2>Rekap Kunci Jawaban Resmi Guru (LKPD & Evaluasi Akhir)</h2>
+      <div class="grid-2">
+        <div class="q-item">
+          <h3>Kunci LKPD 3 (Isian Singkat)</h3>
+          <ol style="font-size:0.84rem;">
+            <li>Kecepatan / kelajuan</li>
+            <li>Energi potensial / ketinggian</li>
+            <li>Bertambah / meningkat</li>
+            <li>Menurun / berkurang</li>
+            <li>Gesekan / viskositas</li>
+            <li>Besar / cepat / tinggi</li>
+            <li>Bernoulli</li>
+            <li>Tunak / laminer / stasioner</li>
+            <li>Kecil / rendah</li>
+            <li>Mengalir / bergerak</li>
+          </ol>
+        </div>
+        <div class="q-item">
+          <h3>Kunci LKPD 4 & Pilihan Ganda (1–15)</h3>
+          <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:6px;"><strong>LKPD 4 (Menjodohkan):</strong><br>1-B (Debit), 2-E (Bernoulli), 3-C (Kontinuitas), 4-D (Fluida Ideal), 5-A (Energi Fluida)</p>
+          <p style="font-size:0.84rem; color:var(--pink-neon);"><strong>Kunci PG Evaluasi Akhir (No. 1–15):</strong></p>
+          <div style="font-size:0.84rem; color:#fff; background:#111118; padding:8px; border-radius:8px; margin-top:4px;">
+            1. D &nbsp;|&nbsp; 2. B &nbsp;|&nbsp; 3. B &nbsp;|&nbsp; 4. D &nbsp;|&nbsp; 5. D<br>
+            6. C &nbsp;|&nbsp; 7. B &nbsp;|&nbsp; 8. A &nbsp;|&nbsp; 9. C &nbsp;|&nbsp; 10. B<br>
+            11. B &nbsp;|&nbsp; 12. B &nbsp;|&nbsp; 13. B &nbsp;|&nbsp; 14. D &nbsp;|&nbsp; 15. B
+          </div>
+        </div>
+      </div>
+      <h3>Pembahasan Soal Esai (Nomor 16–25)</h3>
+      <div id="guruEsaiKunci"></div>
+    </div>
+  </div>
+
   <!-- TAB 1: IDENTITAS & CP-TP-ATP -->
   <div id="pendahuluan" class="section active">
     <div class="card">
@@ -121,7 +288,7 @@ window.MathJax = {
         <div><label>Nama Lengkap Siswa</label><input type="text" id="namaSiswa" placeholder="Masukkan nama lengkap..." onchange="kirimProgress('Mengerjakan', 'Identitas')"></div>
         <div><label>Kelas</label><input type="text" id="kelasSiswa" placeholder="Contoh: XI IPA 1" onchange="kirimProgress('Mengerjakan', 'Identitas')"></div>
         <div><label>Nama Kelompok</label><input type="text" id="kelompokSiswa" placeholder="Contoh: Kelompok Bernoulli"></div>
-        <div><label>Tanggal Pengerjaan</label><input type="text" id="tanggalSiswa" placeholder="Contoh: 1 Desember 2026"></div>
+        <div><label>Tanggal Pengerjaan</label><input type="text" id="tanggalSiswa" placeholder="Contoh: 2 Desember 2026"></div>
       </div>
       <div style="margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap;">
         <button class="btn" onclick="mulaiBelajar()">Simpan Identitas & Mulai Belajar</button>
@@ -148,7 +315,7 @@ window.MathJax = {
         <div class="q-item">
           <h3>Petunjuk Bagi Siswa</h3>
           <ol>
-            <li>Tuliskan Nama dan Kelas pada halaman Identitas Peserta Didik.</li>
+            <li>Masuk melalui Portal VClass dengan mengisi Nama dan Kelas lengkap.</li>
             <li>Amati setiap ilustrasi visual fenomena sehari-hari di awal modul, lalu tuliskan dugaanmu pada kolom <em>Ayo Berpikir & Prediksi</em>.</li>
             <li>Putar video pembelajaran atau pindai QR Code untuk mendalami konsep.</li>
             <li>Kerjakan seluruh rangkaian LKPD (LKPD 1 Virtual Lab, LKPD 2 Proyek Venturi Sprayer, LKPD 3 Lengkapi Jalur Air, dan LKPD 4 Tebak Cepat!) serta Soal Evaluasi Akhir (15 PG & 10 Esai).</li>
@@ -157,8 +324,9 @@ window.MathJax = {
         <div class="q-item">
           <h3>Petunjuk Bagi Guru</h3>
           <ol>
-            <li>Membimbing siswa dalam pembelajaran mendalam melalui observasi fenomena, perumusan hipotesis, dan eksperimen Virtual Lab Fluida Dinamis.</li>
-            <li>Memfasilitasi diskusi kelompok pada pengerjaan LKPD 1–4 serta memberikan umpan balik formatif maupun sumatif melalui lembar monitoring otomatis.</li>
+            <li>Masuk ke Portal VClass menggunakan <strong>PIN Guru</strong> untuk membuka tab <em>Dashboard Guru (Live)</em>.</li>
+            <li>Pantau aktivitas, jumlah soal terjawab, serta nilai evaluasi akhir peserta didik secara langsung melalui tabel Live Spreadsheets yang terintegrasi.</li>
+            <li>Gunakan rekap kunci pembahasan untuk diskusi kelas dan umpan balik formatif.</li>
           </ol>
         </div>
       </div>
@@ -545,24 +713,79 @@ window.MathJax = {
 </div>
 
 <script>
+// KONFIGURASI LIVE SPREADSHEETS (TIDAK DIUBAH) & PIN GURU
 const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzs82G6RlHGgpQacPqbWCql-NhBbGOWQ74qdrQV-ps5tsF7uTVFMLMMNZm3xJrwZzOKrQ/exec";
+const PIN_GURU = "GURU2026"; // Ubah PIN ini kapan saja sesuai keinginan
 const SESSION_ID = "SES-" + Math.floor(100000000 + Math.random() * 900000000);
 document.getElementById("syncStatus").innerText = "● " + SESSION_ID + " (Siap Belajar)";
+
+// LOGIKA PORTAL VCLASS (SISWA & GURU)
+function bukaPortal() {
+  document.getElementById('errSiswa').innerText = "";
+  document.getElementById('errGuru').innerText = "";
+  document.getElementById('portalOverlay').style.display = 'flex';
+}
+
+function masukSiswa() {
+  const nama = document.getElementById('loginNamaSiswa').value.trim();
+  const kelas = document.getElementById('loginKelasSiswa').value.trim();
+  const kelompok = document.getElementById('loginKelompokSiswa').value.trim();
+  if (!nama || !kelas) {
+    document.getElementById('errSiswa').innerText = "Mohon isi Nama Lengkap dan Kelas terlebih dahulu.";
+    return;
+  }
+  document.getElementById('namaSiswa').value = nama;
+  document.getElementById('kelasSiswa').value = kelas;
+  if (kelompok) document.getElementById('kelompokSiswa').value = kelompok;
+  document.getElementById('tanggalSiswa').value = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+
+  const badge = document.getElementById('activeRoleBadge');
+  badge.className = "role-badge";
+  badge.innerText = "🎓 Mode Siswa";
+  document.getElementById('activeUserInfo').innerText = `${nama} (${kelas})`;
+  document.getElementById('btnTabGuru').style.display = "none";
+  document.getElementById('portalOverlay').style.display = 'none';
+
+  showTab('pendahuluan', document.getElementById('btnTabPendahuluan'));
+  kirimProgress("Masuk VClass", "Identitas");
+}
+
+function masukGuru() {
+  const namaGuru = document.getElementById('loginNamaGuru').value.trim() || "Guru Mata Pelajaran Fisika";
+  const pin = document.getElementById('loginPinGuru').value.trim();
+  if (pin !== PIN_GURU) {
+    document.getElementById('errGuru').innerText = "PIN Guru salah! Silakan periksa kembali.";
+    return;
+  }
+  const badge = document.getElementById('activeRoleBadge');
+  badge.className = "role-badge guru";
+  badge.innerText = "👩‍🏫 Mode Guru (VClass)";
+  document.getElementById('activeUserInfo').innerText = namaGuru;
+  const btnGuru = document.getElementById('btnTabGuru');
+  btnGuru.style.display = "inline-block";
+  document.getElementById('portalOverlay').style.display = 'none';
+
+  showTab('dashboardGuru', btnGuru);
+}
+
+function refreshSheets() {
+  const frame = document.getElementById('liveSheetsIframe');
+  frame.src = frame.src;
+}
 
 function showTab(id, btn) {
   document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
   document.getElementById(id).classList.add('active');
-  btn.classList.add('active');
+  if (btn) btn.classList.add('active');
   if (window.MathJax && MathJax.typesetPromise) { MathJax.typesetPromise(); }
 }
 
 function mulaiBelajar() {
   kirimProgress("Mengerjakan", "Modul 1-4");
-  showTab('materi', document.querySelectorAll('.tab-btn')[2]);
+  showTab('materi', document.querySelectorAll('.tab-btn')[3]);
 }
 
-// ==================== VIRTUAL LAB 1: KONTINUITAS ====================
 let particles1 = Array.from({length: 45}, (_, i) => ({ x: (i / 45) * 860, yOffset: (Math.random() - 0.5) * 0.75 }));
 function updateKontinuitas() {
   const Q = parseFloat(document.getElementById('sliderQ1').value);
@@ -583,7 +806,6 @@ function recordLKPD1(row) {
   document.getElementById('t1_q' + row).value = Q.toFixed(2);
 }
 
-// ==================== VIRTUAL LAB 2: BERNOULLI ====================
 let particles2 = Array.from({length: 45}, (_, i) => ({ x: (i / 45) * 860, yOffset: (Math.random() - 0.5) * 0.75 }));
 function updateBernoulli() {
   const Q = parseFloat(document.getElementById('sliderQ2').value);
@@ -698,7 +920,6 @@ function drawPipe(ctx, centerY, A2) {
   ctx.closePath(); ctx.fill(); ctx.stroke();
 }
 
-// ==================== LKPD 3 & 4 ====================
 const lkpd3Data = [
   { q: "1. Dalam hukum kontinuitas, luas penampang dikalikan dengan _________ selalu konstan.", a: ["kecepatan", "kelajuan"] },
   { q: "2. Hukum Bernoulli menjelaskan hubungan antara tekanan, kecepatan, dan _________.", a: ["energi potensial", "ketinggian"] },
@@ -742,7 +963,6 @@ function cekLKPD4() {
   document.getElementById('skorLKPD4').innerHTML = `Skor LKPD 4: ${benar} / 5 (${benar * 20} poin)`;
 }
 
-// ==================== EVALUASI AKHIR (15 PG + 10 ESAI) ====================
 const pgData = [
   { q: "1. Berikut ini yang bukan merupakan ciri-ciri fluida ideal dalam kajian fluida dinamis adalah ....", opts: ["A. Tidak termampatkan (massa jenis tetap)", "B. Tidak mengalami gesekan internal (viskositas nol)", "C. Alirannya tunak dan tidak berotasi", "D. Memiliki gesekan besar antara fluida dan dinding pipa", "E. Mengikuti garis arus yang mulus"], ans: 3, exp: "Fluida ideal bersifat non-viskos (tidak mengalami gesekan)." },
   { q: "2. Aliran fluida yang bergerak mulus mengikuti lapisan-lapisan sejajar tanpa saling berpotongan disebut aliran ....", opts: ["A. Turbulen", "B. Laminer", "C. Rotasional", "D. Kompresibel", "E. Stasioner"], ans: 1, exp: "Aliran mulus berlapis-lapis sejajar disebut aliran laminer." },
@@ -833,6 +1053,13 @@ function renderEsai() {
       <div id="k_esai_${idx}" style="display:none; margin-top:6px; padding:8px; background:#111118; border-radius:6px; font-size:0.84rem; color:var(--pink-neon);">
         <strong>Pembahasan:</strong> ${item.k}
       </div>
+    </div>
+  `).join('');
+
+  document.getElementById('guruEsaiKunci').innerHTML = esaiData.map((item) => `
+    <div class="q-item" style="border-left-color: var(--success);">
+      <div style="font-weight:600; font-size:0.88rem;">${item.q}</div>
+      <div style="margin-top:4px; font-size:0.84rem; color:var(--success);"><strong>Kunci Pembahasan:</strong> <span style="color:var(--text-main);">${item.k}</span></div>
     </div>
   `).join('');
 }
