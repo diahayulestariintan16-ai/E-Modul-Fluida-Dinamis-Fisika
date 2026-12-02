@@ -21,7 +21,6 @@ window.MathJax = {
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
   body { background: var(--bg-main); color: var(--text-main); line-height: 1.65; padding-bottom: 50px; }
 
-  /* PORTAL / ROLE GATE OVERLAY */
   .portal-overlay {
     position: fixed; inset: 0; z-index: 9999;
     background: radial-gradient(circle at top, #2B0A1D 0%, #09090D 75%);
@@ -45,7 +44,6 @@ window.MathJax = {
   .role-card p { font-size: 0.83rem; color: var(--text-muted); margin-bottom: 12px; }
   .role-err { color: #FF5252; font-size: 0.8rem; margin-top: 6px; font-weight: 600; min-height: 18px; }
 
-  /* USER BAR */
   .vclass-bar {
     background: #14141F; border-bottom: 1px solid var(--border-pink);
     padding: 8px 16px; display: flex; flex-wrap: wrap; justify-content: space-between;
@@ -145,7 +143,6 @@ window.MathJax = {
 </head>
 <body>
 
-<!-- PORTAL GERBANG MASUK VCLASS (SISWA & GURU) -->
 <div id="portalOverlay" class="portal-overlay">
   <div class="portal-box">
     <div class="portal-header">
@@ -155,7 +152,6 @@ window.MathJax = {
     </div>
 
     <div class="role-grid">
-      <!-- KARTU LOGIN SISWA -->
       <div class="role-card">
         <div>
           <h3>🎓 Masuk Sebagai Siswa</h3>
@@ -177,7 +173,6 @@ window.MathJax = {
         <button class="btn" style="width:100%; margin-top:8px;" onclick="masukSiswa()">Masuk Kelas Siswa →</button>
       </div>
 
-      <!-- KARTU LOGIN GURU -->
       <div class="role-card" style="border-color: rgba(0, 230, 118, 0.45);">
         <div>
           <h3 style="color: var(--success);">👩‍🏫 Masuk Sebagai Guru</h3>
@@ -198,7 +193,6 @@ window.MathJax = {
   </div>
 </div>
 
-<!-- BAR STATUS PENGGUNA AKTIF -->
 <div class="vclass-bar">
   <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
     <span class="role-badge" id="activeRoleBadge">Peran: Tamu</span>
@@ -229,7 +223,6 @@ window.MathJax = {
 
 <div class="container">
 
-  <!-- TAB KHUSUS GURU: DASHBOARD MONITORING & KUNCI JAWABAN -->
   <div id="dashboardGuru" class="section">
     <div class="card" style="border-color: var(--success);">
       <h2 style="color:var(--success); border-left-color:var(--success);">Monitoring Live Spreadsheets Jawaban & Nilai Siswa</h2>
@@ -279,7 +272,6 @@ window.MathJax = {
     </div>
   </div>
 
-  <!-- TAB 1: IDENTITAS & CP-TP-ATP -->
   <div id="pendahuluan" class="section active">
     <div class="card">
       <h2>Identitas Peserta Didik (Monitoring Real-Time)</h2>
@@ -288,7 +280,7 @@ window.MathJax = {
         <div><label>Nama Lengkap Siswa</label><input type="text" id="namaSiswa" placeholder="Masukkan nama lengkap..." onchange="kirimProgress('Mengerjakan', 'Identitas')"></div>
         <div><label>Kelas</label><input type="text" id="kelasSiswa" placeholder="Contoh: XI IPA 1" onchange="kirimProgress('Mengerjakan', 'Identitas')"></div>
         <div><label>Nama Kelompok</label><input type="text" id="kelompokSiswa" placeholder="Contoh: Kelompok Bernoulli"></div>
-        <div><label>Tanggal Pengerjaan</label><input type="text" id="tanggalSiswa" placeholder="Contoh: 2 Desember 2026"></div>
+        <div><label>Tanggal Pengerjaan</label><input type="text" id="tanggalSiswa" placeholder="Contoh: 3 Desember 2026"></div>
       </div>
       <div style="margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap;">
         <button class="btn" onclick="mulaiBelajar()">Simpan Identitas & Mulai Belajar</button>
@@ -368,7 +360,6 @@ window.MathJax = {
     </div>
   </div>
 
-  <!-- TAB 2: PETA KONSEP & GLOSARIUM -->
   <div id="peta" class="section">
     <div class="card">
       <h2>Peta Konsep & Kata Kunci Fluida Dinamis</h2>
@@ -426,7 +417,6 @@ window.MathJax = {
     </div>
   </div>
 
-  <!-- TAB 3: MODUL 1-4 -->
   <div id="materi" class="section">
     <div class="card">
       <h2>Modul 1: Konsep Fluida Ideal dan Jenis Aliran</h2>
@@ -435,8 +425,8 @@ window.MathJax = {
         <strong>Tujuan Pembelajaran:</strong> Melalui pengamatan video dan diskusi kelompok, peserta didik mampu menjelaskan konsep fluida ideal dan jenis aliran fluida dengan tepat.
       </div>
       <div class="media-grid">
-        <div class="video-wrap"><iframe src="https://www.youtube.com/embed/SvL7v1ugGW0" title="Video Modul 1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
-        <div class="qr-box"><img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://youtu.be/SvL7v1ugGW0" alt="QR Video 1"><span>Scan QR Video 1<br>(Aliran Laminer & Turbulen)</span><a href="https://youtu.be/SvL7v1ugGW0" target="_blank" rel="noopener">Buka di YouTube ↗</a></div>
+        <div class="video-wrap"><iframe src="https://www.youtube.com/embed/im_gjHR5dIQ" title="Video Modul 1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+        <div class="qr-box"><img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://youtu.be/im_gjHR5dIQ" alt="QR Video 1"><span>Scan QR Video 1<br>(Konsep Fluida Ideal & Jenis Aliran)</span><a href="https://youtu.be/im_gjHR5dIQ" target="_blank" rel="noopener">Buka di YouTube ↗</a></div>
       </div>
       <canvas id="animModul1" class="anim-canvas" width="860" height="155"></canvas>
       <p style="color:var(--text-muted)">Fluida dinamis adalah fluida (zat cair maupun gas) yang berada dalam keadaan bergerak atau mengalir. Aliran zat alir dibedakan menjadi <strong>aliran laminer</strong> (lapisan fluida bergerak mulus sejajar tanpa saling berpotongan) dan <strong>aliran turbulen</strong> (aliran tak beraturan yang ditandai terbentuknya pusaran-pusaran kecil akibat kecepatan tinggi atau hambatan). Fluida yang dikaji dimodelkan sebagai <strong>fluida ideal</strong> dengan empat karakteristik utama:</p>
@@ -466,8 +456,8 @@ window.MathJax = {
         <input type="text" placeholder="Tulis dugaanmu di sini...">
       </div>
       <div class="media-grid">
-        <div class="video-wrap"><iframe src="https://www.youtube.com/embed/lsDYpZKTqSI" title="Video Modul 2" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
-        <div class="qr-box"><img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://youtu.be/lsDYpZKTqSI" alt="QR Video 2"><span>Scan QR Video 2<br>(Debit & Asas Kontinuitas)</span><a href="https://youtu.be/lsDYpZKTqSI" target="_blank" rel="noopener">Buka di YouTube ↗</a></div>
+        <div class="video-wrap"><iframe src="https://www.youtube.com/embed/tuzk4r_9L9s" title="Video Modul 2" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+        <div class="qr-box"><img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://youtu.be/tuzk4r_9L9s" alt="QR Video 2"><span>Scan QR Video 2<br>(Debit & Prinsip Asas Kontinuitas)</span><a href="https://youtu.be/tuzk4r_9L9s" target="_blank" rel="noopener">Buka di YouTube ↗</a></div>
       </div>
       <p style="color:var(--text-muted)">Debit aliran ($Q$) didefinisikan sebagai banyaknya volume fluida ($V$) yang mengalir melalui suatu penampang pipa tiap satuan waktu ($t$). Berdasarkan hukum kekekalan massa untuk fluida tak termampatkan, debit fluida di setiap penampang pipa selalu konstan (<strong>Asas Kontinuitas</strong>):</p>
       <div class="formula-box">
@@ -498,8 +488,8 @@ window.MathJax = {
         </div>
       </div>
       <div class="media-grid">
-        <div class="video-wrap"><iframe src="https://www.youtube.com/embed/UJ3-Zm1wbIQ" title="Video Modul 3" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
-        <div class="qr-box"><img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://youtu.be/UJ3-Zm1wbIQ" alt="QR Video 3"><span>Scan QR Video 3<br>(Hukum Bernoulli)</span><a href="https://youtu.be/UJ3-Zm1wbIQ" target="_blank" rel="noopener">Buka di YouTube ↗</a></div>
+        <div class="video-wrap"><iframe src="https://www.youtube.com/embed/vTGZptKYKik" title="Video Modul 3" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+        <div class="qr-box"><img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://youtu.be/vTGZptKYKik" alt="QR Video 3"><span>Scan QR Video 3<br>(Hukum Bernoulli)</span><a href="https://youtu.be/vTGZptKYKik" target="_blank" rel="noopener">Buka di YouTube ↗</a></div>
       </div>
       <p style="color:var(--text-muted)">Daniel Bernoulli (1700–1782) merumuskan hubungan antara tekanan statis ($P$), kelajuan aliran ($v$), dan ketinggian ($h$) pada fluida ideal yang bergerak berdasarkan hukum kekekalan energi mekanik ($\Delta E_K + \Delta E_P$):</p>
       <div class="formula-box">
@@ -516,8 +506,8 @@ window.MathJax = {
         <strong>Tujuan Pembelajaran:</strong> Peserta didik mampu menganalisis prinsip kerja serta menghitung besaran fisis pada berbagai aplikasi Hukum Bernoulli.
       </div>
       <div class="media-grid">
-        <div class="video-wrap"><iframe src="https://www.youtube.com/embed/AKf25-11gjY" title="Video Modul 4" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
-        <div class="qr-box"><img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://youtu.be/AKf25-11gjY" alt="QR Video 4"><span>Scan QR Video 4<br>(Penerapan Bernoulli)</span><a href="https://youtu.be/AKf25-11gjY" target="_blank" rel="noopener">Buka di YouTube ↗</a></div>
+        <div class="video-wrap"><iframe src="https://www.youtube.com/embed/Tmwd4mw_djA" title="Video Modul 4" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+        <div class="qr-box"><img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://youtu.be/Tmwd4mw_djA" alt="QR Video 4"><span>Scan QR Video 4<br>(Aplikasi Hukum Bernoulli)</span><a href="https://youtu.be/Tmwd4mw_djA" target="_blank" rel="noopener">Buka di YouTube ↗</a></div>
       </div>
       <canvas id="animModul4" class="anim-canvas" width="860" height="155"></canvas>
       <ol>
@@ -538,7 +528,6 @@ window.MathJax = {
     </div>
   </div>
 
-  <!-- TAB 4: VIRTUAL LAB & LKPD 1 -->
   <div id="lkpd1" class="section">
     <div class="card">
       <h2>LKPD 1 — Terintegrasi STEM: Penyelidikan Debit Aliran dan Asas Kontinuitas</h2>
@@ -590,7 +579,6 @@ window.MathJax = {
     </div>
   </div>
 
-  <!-- TAB 5: VIRTUAL LAB & LKPD 2 -->
   <div id="lkpd2" class="section">
     <div class="card">
       <h2>LKPD 2 — Terintegrasi STEM: Hukum Bernoulli & Proyek Rekayasa Alat Penyemprot Sederhana</h2>
@@ -633,7 +621,6 @@ window.MathJax = {
     </div>
   </div>
 
-  <!-- TAB 6: LKPD 3 & 4 -->
   <div id="lkpd34" class="section">
     <div class="card">
       <h2>LKPD 3 (Lembar Kerja Ilustrasi): Lengkapi Jalur Air!</h2>
@@ -651,7 +638,6 @@ window.MathJax = {
     </div>
   </div>
 
-  <!-- TAB 7: RANGKUMAN, EVALUASI & DAFTAR PUSTAKA -->
   <div id="evaluasi" class="section">
     <div class="card">
       <h2>Rangkuman Materi</h2>
@@ -713,13 +699,11 @@ window.MathJax = {
 </div>
 
 <script>
-// KONFIGURASI LIVE SPREADSHEETS (TIDAK DIUBAH) & PIN GURU
 const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzs82G6RlHGgpQacPqbWCql-NhBbGOWQ74qdrQV-ps5tsF7uTVFMLMMNZm3xJrwZzOKrQ/exec";
-const PIN_GURU = "GURU2026"; // Ubah PIN ini kapan saja sesuai keinginan
+const PIN_GURU = "GURU2026";
 const SESSION_ID = "SES-" + Math.floor(100000000 + Math.random() * 900000000);
 document.getElementById("syncStatus").innerText = "● " + SESSION_ID + " (Siap Belajar)";
 
-// LOGIKA PORTAL VCLASS (SISWA & GURU)
 function bukaPortal() {
   document.getElementById('errSiswa').innerText = "";
   document.getElementById('errGuru').innerText = "";
