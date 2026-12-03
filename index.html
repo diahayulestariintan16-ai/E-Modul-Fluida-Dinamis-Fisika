@@ -88,6 +88,21 @@ window.MathJax = {
   li { margin-bottom: 6px; }
   strong { color: #fff; }
 
+  .edp-box {
+    background: linear-gradient(135deg, rgba(255, 42, 133, 0.1) 0%, rgba(20, 20, 30, 0.95) 100%);
+    border: 1.5px solid var(--pink-hot); border-radius: 12px; padding: 16px; margin: 14px 0;
+  }
+  .edp-scenario {
+    background: #14141E; border-left: 4px solid var(--pink-hot);
+    padding: 10px 14px; border-radius: 8px; margin: 10px 0 14px; font-size: 0.88rem; color: var(--text-muted);
+  }
+  .edp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+  .edp-step {
+    background: var(--bg-soft); border: 1px solid var(--border-pink);
+    border-radius: 10px; padding: 12px; font-size: 0.85rem; color: var(--text-muted);
+  }
+  .edp-step strong { color: var(--pink-neon); display: block; margin-bottom: 4px; font-size: 0.9rem; }
+
   .media-grid { display: grid; grid-template-columns: 1fr 165px; gap: 14px; margin: 12px 0; align-items: stretch; }
   @media (max-width: 680px) { .media-grid { grid-template-columns: 1fr; } }
   .video-wrap { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 12px; border: 1px solid var(--pink-hot); background: #000; }
@@ -261,14 +276,63 @@ window.MathJax = {
           <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:6px;"><strong>LKPD 4 (Menjodohkan):</strong><br>1-B (Debit), 2-E (Bernoulli), 3-C (Kontinuitas), 4-D (Fluida Ideal), 5-A (Energi Fluida)</p>
           <p style="font-size:0.84rem; color:var(--pink-neon);"><strong>Kunci PG Evaluasi Akhir (No. 1–15):</strong></p>
           <div style="font-size:0.84rem; color:#fff; background:#111118; padding:8px; border-radius:8px; margin-top:4px;">
-            1. D &nbsp;|&nbsp; 2. B &nbsp;|&nbsp; 3. B &nbsp;|&nbsp; 4. D &nbsp;|&nbsp; 5. D<br>
-            6. C &nbsp;|&nbsp; 7. B &nbsp;|&nbsp; 8. A &nbsp;|&nbsp; 9. C &nbsp;|&nbsp; 10. B<br>
-            11. B &nbsp;|&nbsp; 12. B &nbsp;|&nbsp; 13. B &nbsp;|&nbsp; 14. D &nbsp;|&nbsp; 15. B
+1. D &nbsp;|&nbsp; 2. B &nbsp;|&nbsp; 3. B &nbsp;|&nbsp; 4. D &nbsp;|&nbsp; 5. D<br>
+6. C &nbsp;|&nbsp; 7. B &nbsp;|&nbsp; 8. A &nbsp;|&nbsp; 9. C &nbsp;|&nbsp; 10. B<br>
+11. B &nbsp;|&nbsp; 12. B &nbsp;|&nbsp; 13. B &nbsp;|&nbsp; 14. D &nbsp;|&nbsp; 15. B
           </div>
         </div>
       </div>
       <h3>Pembahasan Soal Esai (Nomor 16–25)</h3>
       <div id="guruEsaiKunci"></div>
+    </div>
+
+    <div class="card" style="border-color: var(--pink-hot);">
+      <h2>Rubrik Penilaian Proyek Rekayasa STEM (LKPD 2: Venturi Sprayer)</h2>
+      <p style="color:var(--text-muted); font-size:0.86rem;">Gunakan rubrik berikut untuk menilai produk purwarupa alat penyemprot berbasis Hukum Bernoulli dan laporan tahapan <em>Engineering Design Process</em> (EDP) tiap kelompok:</p>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:18%">Aspek Penilaian</th>
+              <th>Skor 4 (Sangat Baik)</th>
+              <th>Skor 3 (Baik)</th>
+              <th>Skor 2 (Cukup)</th>
+              <th>Skor 1 (Perlu Bimbingan)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Pemahaman Konsep Sains &amp; Matematika</strong></td>
+              <td>Menjelaskan hubungan kelajuan udara, penurunan tekanan, dan ketinggian hisap cairan secara tepat disertai analisis matematis debit/kelajuan.</td>
+              <td>Menjelaskan hubungan kelajuan udara dan penurunan tekanan dengan tepat, namun analisis matematis kurang lengkap.</td>
+              <td>Penjelasan konsep Bernoulli masih kurang tepat atau terbalik antara tekanan dan kelajuan fluida.</td>
+              <td>Belum mampu mengaitkan cara kerja alat dengan konsep fluida dinamis.</td>
+            </tr>
+            <tr>
+              <td><strong>Perancangan Desain (<em>Plan</em>)</strong></td>
+              <td>Sketsa sangat jelas, mencantumkan ukuran dimensi pipa secara logis, dan pemilihan bahan bekas sangat efisien.</td>
+              <td>Sketsa jelas dan mencantumkan ukuran utama, namun efisiensi bahan masih standar.</td>
+              <td>Sketsa kurang detail dan tidak mencantumkan ukuran komponen utama.</td>
+              <td>Tidak membuat sketsa rancangan sebelum merakit alat.</td>
+            </tr>
+            <tr>
+              <td><strong>Kinerja Purwarupa (<em>Create &amp; Test</em>)</strong></td>
+              <td>Menghasilkan semprotan kabut halus yang konsisten dan mencapai jarak jangkau optimal (&ge; 1 m) tanpa kebocoran.</td>
+              <td>Dapat menyemprotkan cairan dengan baik, namun butiran air agak besar atau jarak jangkau kurang optimal.</td>
+              <td>Cairan hanya naik sebagian di sedotan atau semprotan tersendat-sendat.</td>
+              <td>Alat gagal mengangkat cairan dari wadah saat ditiup/dioperasikan.</td>
+            </tr>
+            <tr>
+              <td><strong>Evaluasi &amp; Perbaikan (<em>Improve</em>)</strong></td>
+              <td>Mencatat data hasil uji coba awal, mengidentifikasi kelemahan desain, dan melakukan modifikasi yang terbukti meningkatkan kinerja.</td>
+              <td>Melakukan uji coba dan mencatat kelemahan desain, namun perbaikan belum berdampak signifikan.</td>
+              <td>Hanya melakukan satu kali uji coba tanpa analisis perbaikan desain.</td>
+              <td>Tidak melakukan pengujian maupun evaluasi produk.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:0.84rem; color:var(--pink-neon); font-weight:600;">Rumus Nilai Proyek Rekayasa: Nilai Akhir = (Total Skor Diperoleh &divide; 16) &times; 100</p>
     </div>
   </div>
 
@@ -318,7 +382,7 @@ window.MathJax = {
           <ol>
             <li>Masuk ke Portal VClass menggunakan <strong>PIN Guru</strong> untuk membuka tab <em>Dashboard Guru (Live)</em>.</li>
             <li>Pantau aktivitas, jumlah soal terjawab, serta nilai evaluasi akhir peserta didik secara langsung melalui tabel Live Spreadsheets yang terintegrasi.</li>
-            <li>Gunakan rekap kunci pembahasan untuk diskusi kelas dan umpan balik formatif.</li>
+            <li>Gunakan rekap kunci pembahasan & rubrik proyek untuk diskusi kelas dan umpan balik formatif.</li>
           </ol>
         </div>
       </div>
@@ -615,9 +679,42 @@ window.MathJax = {
       <p style="font-size:0.88rem; color:var(--text-muted);">a. Saat luas penampang $A$ diperkecil, kelajuan $v$ menjadi [lebih besar / lebih kecil], sedangkan tekanan $P$ menjadi [lebih besar / lebih kecil].</p>
       <p style="font-size:0.88rem; color:var(--text-muted); margin-top:4px;">b. Apakah nilai $P + \frac{1}{2}\rho v^2$ pada keempat percobaan bernilai konstan? Jelaskan kesimpulanmu!</p>
       <textarea rows="2" placeholder="Tuliskan analisis data simulasi..."></textarea>
-      <h3>2. Proyek Rekayasa Kreatif: Membuat Alat Penyemprot Pupuk Cair (Engineering)</h3>
-      <p style="color:var(--text-muted); font-size:0.88rem;">Rakitlah botol plastik berisi cairan pupuk, pasang satu sedotan secara vertikal tercelup ke dalam cairan, dan tiupkan udara cepat melalui sedotan mendatar tepat di atas ujung sedotan vertikal. Jelaskan mengapa cairan di dalam botol bisa naik dan menyembur menjadi kabut halus saat sedotan bagian atas ditiup!</p>
-      <textarea rows="3" placeholder="Tuliskan jawaban Ayo Berpikir & Prediksi..."></textarea>
+
+      <h3>2. Proyek Rekayasa Kreatif: Membuat Alat Penyemprot Pupuk Cair (Engineering Design Process)</h3>
+      <div class="edp-box">
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <span class="badge" style="margin-bottom:0;">Alur Engineering Design Process (EDP)</span>
+          <strong style="color:var(--pink-neon); font-size:0.95rem;">Merancang Purwarupa Venturi Sprayer</strong>
+        </div>
+        <div class="edp-scenario">
+          <strong>📌 Skenario Masalah Nyata:</strong> Sebuah kebun tanaman hias membutuhkan alat penyemprot kabut pupuk cair berbiaya murah yang mampu menyemprotkan cairan secara merata sejauh minimal <strong>1 meter</strong> tanpa menggunakan pompa listrik, melainkan memanfaatkan barang bekas di sekitar rumah.
+        </div>
+        <div class="edp-grid">
+          <div class="edp-step">
+            <strong>1. Ask (Identifikasi Masalah)</strong>
+            Analisis bagaimana kelajuan udara pada pipa sempit menurunkan tekanan statis sehingga cairan terangkat (Prinsip Kontinuitas &amp; Bernoulli).
+          </div>
+          <div class="edp-step">
+            <strong>2. Imagine (Eksplorasi Ide)</strong>
+            Diskusikan variasi posisi sedotan/pipa (sudut $90^\circ$ vs miring) serta jarak celah ujung pipa tiup terhadap mulut pipa cairan.
+          </div>
+          <div class="edp-step">
+            <strong>3. Plan (Perancangan Desain)</strong>
+            Buat sketsa rancangan <em>Venturi Sprayer</em> lengkap dengan ukuran diameter pipa ($d_1, d_2$), tinggi pipa hisap ($h$), serta alat dan bahan.
+          </div>
+          <div class="edp-step">
+            <strong>4. Create (Buat Purwarupa)</strong>
+            Rakit botol plastik dan sedotan sesuai sketsa kelompok; pastikan sambungan rapat agar tidak terjadi kebocoran tekanan udara.
+          </div>
+          <div class="edp-step">
+            <strong>5. Test &amp; Improve (Uji &amp; Perbaiki)</strong>
+            Uji jarak semprotan maksimum ($x_{\text{maks}}$) dan kehalusan kabut. Jika cairan belum naik optimal, perbaiki posisi celah udara lalu uji ulang.
+          </div>
+        </div>
+      </div>
+
+      <p style="color:var(--text-muted); font-size:0.88rem;">Rakitlah botol plastik berisi cairan pupuk, pasang satu sedotan secara vertikal tercelup ke dalam cairan, dan tiupkan udara cepat melalui sedotan mendatar tepat di atas ujung sedotan vertikal. Jelaskan rancangan desainmu, hasil uji coba perbaikan, serta mengapa cairan di dalam botol bisa naik dan menyembur menjadi kabut halus saat sedotan bagian atas ditiup!</p>
+      <textarea rows="4" placeholder="Tuliskan tahapan desain (Plan), hasil uji coba (Test & Improve), serta penjelasan konsep Bernoulli pada alat penyemprot kelompokmu..."></textarea>
     </div>
   </div>
 
