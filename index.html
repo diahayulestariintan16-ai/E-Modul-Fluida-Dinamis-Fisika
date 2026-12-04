@@ -82,6 +82,8 @@ window.MathJax = {
   .card h3 { font-size: 1.02rem; color: #fff; margin: 14px 0 6px; }
   .indikator-box { background: rgba(255, 126, 179, 0.1); border-left: 3px solid var(--pink-neon); padding: 10px 12px; border-radius: 8px; margin-bottom: 12px; font-size: 0.88rem; color: var(--text-muted); }
   .formula-box { background: var(--pink-soft); border: 1px dashed var(--pink-neon); border-radius: 12px; padding: 14px; text-align: center; color: #fff; margin: 12px 0; font-size: 1.05rem; overflow-x: auto; }
+  .mini-math { overflow-x: auto; padding: 4px 0; font-size: 0.82rem; max-width: 100%; }
+  .mini-math mjx-container { max-width: 100% !important; overflow-x: auto; overflow-y: hidden; }
   .prediksi-box { background: #14141E; border: 1px solid var(--border-pink); border-radius: 10px; padding: 12px; margin: 12px 0; }
   .prediksi-box label { color: var(--pink-neon); font-weight: 700; font-size: 0.88rem; display: block; margin-bottom: 4px; }
   ul, ol { margin-left: 20px; color: var(--text-muted); }
@@ -113,8 +115,14 @@ window.MathJax = {
   .qr-box a { margin-top: 6px; font-size: 0.72rem; color: var(--text-muted); text-decoration: underline; }
 
   .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
-  input[type="text"], input[type="password"], textarea, select { width: 100%; background: var(--bg-soft); border: 1px solid var(--border-pink); color: #fff; padding: 8px 10px; border-radius: 8px; font-size: 0.9rem; margin-top: 4px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+  .grid-2 > div, .grid-3 > div { min-width: 0; overflow: hidden; }
+  input[type="text"], input[type="number"], input[type="password"], textarea, select {
+    display: block; width: 100%; max-width: 100%; box-sizing: border-box;
+    background: var(--bg-soft); border: 1px solid var(--border-pink);
+    color: #fff; padding: 8px 10px; border-radius: 8px; font-size: 0.88rem; margin-top: 4px;
+  }
+  td input[type="text"], td input[type="number"], td select { margin-top: 0; padding: 7px 8px; font-size: 0.84rem; }
   input:focus, textarea:focus, select:focus { outline: none; border-color: var(--pink-hot); box-shadow: 0 0 8px rgba(255, 42, 133, 0.35); }
   .btn { background: linear-gradient(135deg, var(--pink-hot), #C2185B); color: #fff; border: none; padding: 9px 16px; border-radius: 8px; font-weight: 700; font-size: 0.85rem; cursor: pointer; transition: 0.2s; }
   .btn:hover { filter: brightness(1.12); transform: translateY(-1px); }
@@ -139,11 +147,11 @@ window.MathJax = {
   .meter .val { font-size: 1.18rem; font-weight: 800; color: var(--pink-neon); }
   .meter .lbl { font-size: 0.74rem; color: var(--text-muted); }
   table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.88rem; }
-  th, td { border: 1px solid var(--border-pink); padding: 9px 10px; text-align: left; vertical-align: top; }
+  th, td { border: 1px solid var(--border-pink); padding: 9px 10px; text-align: left; vertical-align: middle; }
   th { background: rgba(255, 42, 133, 0.22); color: var(--pink-neon); text-align: center; }
   .center { text-align: center; }
   .tag-pill { display: inline-block; background: var(--pink-soft); border: 1px solid var(--border-pink); color: var(--pink-neon); padding: 4px 10px; border-radius: 99px; font-size: 0.8rem; margin: 3px; }
-  .q-item { background: var(--bg-soft); padding: 12px; border-radius: 10px; margin-bottom: 10px; border-left: 3px solid var(--pink-hot); }
+  .q-item { background: var(--bg-soft); padding: 14px; border-radius: 10px; margin-bottom: 10px; border-left: 3px solid var(--pink-hot); min-width: 0; }
   .opt-label { display: block; padding: 5px 8px; margin-top: 4px; border-radius: 6px; cursor: pointer; font-size: 0.88rem; }
   .opt-label:hover { background: rgba(255, 42, 133, 0.12); }
   .feedback { margin-top: 6px; font-size: 0.84rem; font-weight: 600; }
@@ -439,9 +447,9 @@ window.MathJax = {
         <div class="q-item">
           <h3 style="color:var(--pink-neon)">2. Hukum & Persamaan</h3>
           <ul>
-            <li><strong>Prinsip Kontinuitas:</strong><br>$$Q_1 = Q_2 \iff A_1 \cdot v_1 = A_2 \cdot v_2$$</li>
-            <li><strong>Hukum Bernoulli:</strong><br>$$P_1 + \frac{1}{2}\rho v_1^2 + \rho g h_1 = P_2 + \frac{1}{2}\rho v_2^2 + \rho g h_2$$</li>
-            <li><strong>Gaya Angkat Sayap:</strong><br>$$F_{\text{angkat}} = \frac{1}{2}\rho (v_{\text{atas}}^2 - v_{\text{bawah}}^2)A$$</li>
+            <li><strong>Prinsip Kontinuitas:</strong><div class="mini-math">$$Q_1 = Q_2 \iff A_1 v_1 = A_2 v_2$$</div></li>
+            <li><strong>Hukum Bernoulli:</strong><div class="mini-math">$$P_1 + \tfrac{1}{2}\rho v_1^2 + \rho g h_1 = P_2 + \tfrac{1}{2}\rho v_2^2 + \rho g h_2$$</div></li>
+            <li><strong>Gaya Angkat Sayap:</strong><div class="mini-math">$$F_{\text{angkat}} = \tfrac{1}{2}\rho (v_{\text{atas}}^2 - v_{\text{bawah}}^2)A$$</div></li>
           </ul>
         </div>
         <div class="q-item">
@@ -561,6 +569,10 @@ window.MathJax = {
         $$\text{Pipa mendatar } (h_1 = h_2): \quad P_1 + \frac{1}{2}\rho v_1^2 = P_2 + \frac{1}{2}\rho v_2^2$$
       </div>
       <p style="color:var(--pink-neon); font-weight:600; font-size:0.92rem;">Asas Bernoulli: Pada ketinggian sama, di tempat kelajuan fluida besar ($v$ besar) tekanan statisnya kecil ($P$ kecil).</p>
+      <div class="edp-scenario" style="margin-top:12px;">
+        <strong>🔧 Jembatan Menuju Tantangan Rekayasa STEM (Tahap <em>Ask</em>):</strong><br>
+        Pemahamanmu tentang penurunan tekanan saat udara bergerak cepat ini akan menjadi kunci utama saat merancang purwarupa <strong>Alat Penyemprot Pupuk Cair Tanpa Listrik (<em>Venturi Sprayer</em>)</strong> pada bagian proyek rekayasa di <strong>Tab 5 (LKPD 2)</strong>.
+      </div>
     </div>
 
     <div class="card">
@@ -623,14 +635,16 @@ window.MathJax = {
         <button class="btn-outline" onclick="recordLKPD1(2)">+ Catat ke Baris 2 (Sedang)</button>
         <button class="btn-outline" onclick="recordLKPD1(3)">+ Catat ke Baris 3 (Sempit)</button>
       </div>
-      <table>
-        <thead><tr><th>Kondisi Pipa</th><th>Luas Penampang $A$ ($\text{m}^2$)</th><th>Kelajuan Aliran $v$ ($\text{m/s}$)</th><th>Debit $Q = A \cdot v$ ($\text{m}^3/\text{s}$)</th></tr></thead>
-        <tbody>
-          <tr><td>1. Penampang Lebar</td><td><input type="text" id="t1_a1"></td><td><input type="text" id="t1_v1"></td><td><input type="text" id="t1_q1"></td></tr>
-          <tr><td>2. Penampang Sedang</td><td><input type="text" id="t1_a2"></td><td><input type="text" id="t1_v2"></td><td><input type="text" id="t1_q2"></td></tr>
-          <tr><td>3. Penampang Sempit</td><td><input type="text" id="t1_a3"></td><td><input type="text" id="t1_v3"></td><td><input type="text" id="t1_q3"></td></tr>
-        </tbody>
-      </table>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead><tr><th>Kondisi Pipa</th><th>Luas Penampang $A$ ($\text{m}^2$)</th><th>Kelajuan Aliran $v$ ($\text{m/s}$)</th><th>Debit $Q = A \cdot v$ ($\text{m}^3/\text{s}$)</th></tr></thead>
+          <tbody>
+            <tr><td>1. Penampang Lebar</td><td><input type="text" id="t1_a1"></td><td><input type="text" id="t1_v1"></td><td><input type="text" id="t1_q1"></td></tr>
+            <tr><td>2. Penampang Sedang</td><td><input type="text" id="t1_a2"></td><td><input type="text" id="t1_v2"></td><td><input type="text" id="t1_q2"></td></tr>
+            <tr><td>3. Penampang Sempit</td><td><input type="text" id="t1_a3"></td><td><input type="text" id="t1_v3"></td><td><input type="text" id="t1_q3"></td></tr>
+          </tbody>
+        </table>
+      </div>
       <h3>C. Analisis Data & Kesimpulan LKPD 1</h3>
       <p style="font-size:0.88rem; color:var(--text-muted);">1. Ketika luas penampang pipa ($A$) diperkecil, kelajuan aliran ($v$) menjadi: 
         <label style="display:inline; color:#fff; margin-left:8px;"><input type="radio" name="l1_q1"> lebih besar</label>
@@ -666,15 +680,17 @@ window.MathJax = {
         <button class="btn-outline" onclick="recordLKPD2(3)">+ Percobaan 3 (Menyempit)</button>
         <button class="btn-outline" onclick="recordLKPD2(4)">+ Percobaan 4 (Sangat Sempit)</button>
       </div>
-      <table>
-        <thead><tr><th>Percobaan</th><th>Luas $A$ ($\text{m}^2$)</th><th>Kelajuan $v$ ($\text{m/s}$)</th><th>Tekanan $P$ ($\text{kPa}$)</th><th>Energi Bernoulli $P + \frac{1}{2}\rho v^2$ ($\text{kPa}$)</th></tr></thead>
-        <tbody>
-          <tr><td>1. Sangat Lebar</td><td><input type="text" id="b2_a1"></td><td><input type="text" id="b2_v1"></td><td><input type="text" id="b2_p1"></td><td><input type="text" id="b2_e1"></td></tr>
-          <tr><td>2. Lebar Sedang</td><td><input type="text" id="b2_a2"></td><td><input type="text" id="b2_v2"></td><td><input type="text" id="b2_p2"></td><td><input type="text" id="b2_e2"></td></tr>
-          <tr><td>3. Menyempit</td><td><input type="text" id="b2_a3"></td><td><input type="text" id="b2_v3"></td><td><input type="text" id="b2_p3"></td><td><input type="text" id="b2_e3"></td></tr>
-          <tr><td>4. Sangat Sempit</td><td><input type="text" id="b2_a4"></td><td><input type="text" id="b2_v4"></td><td><input type="text" id="b2_p4"></td><td><input type="text" id="b2_e4"></td></tr>
-        </tbody>
-      </table>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead><tr><th>Percobaan</th><th>Luas $A$ ($\text{m}^2$)</th><th>Kelajuan $v$ ($\text{m/s}$)</th><th>Tekanan $P$ ($\text{kPa}$)</th><th>Energi Bernoulli $P + \frac{1}{2}\rho v^2$ ($\text{kPa}$)</th></tr></thead>
+          <tbody>
+            <tr><td>1. Sangat Lebar</td><td><input type="text" id="b2_a1"></td><td><input type="text" id="b2_v1"></td><td><input type="text" id="b2_p1"></td><td><input type="text" id="b2_e1"></td></tr>
+            <tr><td>2. Lebar Sedang</td><td><input type="text" id="b2_a2"></td><td><input type="text" id="b2_v2"></td><td><input type="text" id="b2_p2"></td><td><input type="text" id="b2_e2"></td></tr>
+            <tr><td>3. Menyempit</td><td><input type="text" id="b2_a3"></td><td><input type="text" id="b2_v3"></td><td><input type="text" id="b2_p3"></td><td><input type="text" id="b2_e3"></td></tr>
+            <tr><td>4. Sangat Sempit</td><td><input type="text" id="b2_a4"></td><td><input type="text" id="b2_v4"></td><td><input type="text" id="b2_p4"></td><td><input type="text" id="b2_e4"></td></tr>
+          </tbody>
+        </table>
+      </div>
       <h3>Analisis Data Simulasi:</h3>
       <p style="font-size:0.88rem; color:var(--text-muted);">a. Saat luas penampang $A$ diperkecil, kelajuan $v$ menjadi [lebih besar / lebih kecil], sedangkan tekanan $P$ menjadi [lebih besar / lebih kecil].</p>
       <p style="font-size:0.88rem; color:var(--text-muted); margin-top:4px;">b. Apakah nilai $P + \frac{1}{2}\rho v^2$ pada keempat percobaan bernilai konstan? Jelaskan kesimpulanmu!</p>
@@ -707,14 +723,283 @@ window.MathJax = {
             Rakit botol plastik dan sedotan sesuai sketsa kelompok; pastikan sambungan rapat agar tidak terjadi kebocoran tekanan udara.
           </div>
           <div class="edp-step">
-            <strong>5. Test &amp; Improve (Uji &amp; Perbaiki)</strong>
-            Uji jarak semprotan maksimum ($x_{\text{maks}}$) dan kehalusan kabut. Jika cairan belum naik optimal, perbaiki posisi celah udara lalu uji ulang.
+            <strong>5. Test (Uji Purwarupa)</strong>
+            Lakukan uji coba kinerja purwarupa, ukur jarak jangkau semprotan ($x_{\text{maks}}$), amati kehalusan kabut, serta periksa kebocoran sambungan.
+          </div>
+          <div class="edp-step">
+            <strong>6. Improve (Perbaiki Desain)</strong>
+            Identifikasi kelemahan hasil uji coba pertama, lakukan modifikasi teknis (posisi sudut atau celah pipa), lalu uji ulang untuk meningkatkan kinerja.
           </div>
         </div>
       </div>
 
-      <p style="color:var(--text-muted); font-size:0.88rem;">Rakitlah botol plastik berisi cairan pupuk, pasang satu sedotan secara vertikal tercelup ke dalam cairan, dan tiupkan udara cepat melalui sedotan mendatar tepat di atas ujung sedotan vertikal. Jelaskan rancangan desainmu, hasil uji coba perbaikan, serta mengapa cairan di dalam botol bisa naik dan menyembur menjadi kabut halus saat sedotan bagian atas ditiup!</p>
-      <textarea rows="4" placeholder="Tuliskan tahapan desain (Plan), hasil uji coba (Test & Improve), serta penjelasan konsep Bernoulli pada alat penyemprot kelompokmu..."></textarea>
+      <div class="q-item" style="margin-top:14px;">
+        <h3 style="color:var(--pink-neon); margin-top:0;">Tahap 1 &amp; 2: Identifikasi Masalah &amp; Eksplorasi Ide (<em>Ask &amp; Imagine</em>)</h3>
+        <p style="font-size:0.86rem; color:var(--text-muted);"><strong>A1. Rumusan Masalah &amp; Konsep Sains:</strong> Jelaskan prinsip fisika (Kontinuitas &amp; Hukum Bernoulli) mengapa tiupan udara cepat di atas ujung sedotan vertikal mampu mengangkat cairan di dalam botol hingga menyembur menjadi kabut halus!</p>
+        <textarea id="edp_ask_konsep" rows="2" placeholder="Tuliskan analisis hubungan kelajuan udara, penurunan tekanan statis, dan kenaikan cairan..."></textarea>
+        <p style="font-size:0.86rem; color:var(--text-muted); margin-top:8px;"><strong>IM1. Alternatif Ide Desain:</strong> Tuliskan minimal 2 variasi ide posisi/sudut sedotan atau ukuran lubang pipa tiup yang kelompokmu diskusikan sebelum memilih desain terbaik!</p>
+        <textarea id="edp_imagine_ide" rows="2" placeholder="Tuliskan alternatif ide posisi sudut pipa (misal 90° vs miring) dan alasan pemilihan ide terbaik..."></textarea>
+      </div>
+
+      <div class="q-item" style="margin-top:14px;">
+        <h3 style="color:var(--pink-neon); margin-top:0;">Tahap 3 &amp; 4: Perancangan Desain &amp; Pembuatan Purwarupa (<em>Plan &amp; Create</em>)</h3>
+        <p style="font-size:0.86rem; color:var(--text-muted);">Rakitlah botol plastik berisi cairan pupuk, pasang satu sedotan secara vertikal tercelup ke dalam cairan, dan tiupkan udara cepat melalui sedotan mendatar tepat di atas ujung sedotan vertikal. Tuliskan rincian rancangan dan perakitan kelompokmu:</p>
+        <div class="grid-2" style="margin-top:8px;">
+          <div>
+            <label style="font-size:0.83rem; color:var(--pink-neon); font-weight:600;">P1. Daftar Alat &amp; Bahan yang Digunakan:</label>
+            <textarea id="edp_plan_bahan" rows="3" placeholder="Contoh: Botol plastik 600 mL, 2 sedotan beda diameter (d1 = 8 mm, d2 = 5 mm), plastisin/lem tembak, penggaris..."></textarea>
+          </div>
+          <div>
+            <label style="font-size:0.83rem; color:var(--pink-neon); font-weight:600;">P2. Spesifikasi Desain &amp; Langkah Perakitan (<em>Create</em>):</label>
+            <textarea id="edp_plan_konsep" rows="3" placeholder="Tuliskan ukuran dimensi pipa (d1, d2), tinggi pipa hisap (h), sudut pemasangan, dan langkah perakitan purwarupa..."></textarea>
+          </div>
+        </div>
+        <div style="margin-top:10px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:4px;">
+            <label style="font-size:0.83rem; color:var(--pink-neon); font-weight:600;">P3. Sketsa Rancangan Purwarupa (<em>Blueprint</em> Desain):</label>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="btn-outline" style="padding:3px 9px; font-size:0.75rem;" onclick="setWarnaSketsa('#FF7EB3')">Garis Pink</button>
+              <button type="button" class="btn-outline" style="padding:3px 9px; font-size:0.75rem;" onclick="setWarnaSketsa('#00E676')">Ukuran / Panah Hijau</button>
+              <button type="button" class="btn-outline" style="padding:3px 9px; font-size:0.75rem;" onclick="hapusSketsa()">Hapus Sketsa</button>
+            </div>
+          </div>
+          <canvas id="canvasSketsaPlan" width="820" height="190" style="height:190px; cursor:crosshair; touch-action:none;"></canvas>
+          <span style="font-size:0.76rem; color:var(--text-muted);">*Gunakan mouse atau layar sentuh untuk menggambar sketsa posisi botol, sedotan vertikal, sedotan tiup, serta ukuran diameternya.</span>
+        </div>
+      </div>
+
+      <div class="q-item" style="margin-top:14px;">
+        <h3 style="color:var(--pink-neon); margin-top:0;">Tahap 5: Uji Coba Purwarupa (<em>Test</em> — Desain Awal)</h3>
+        <p style="font-size:0.85rem; color:var(--text-muted);">Lakukan 3 kali pengujian awal pada purwarupa pertama, ukur jarak jangkau semprotan menggunakan penggaris/meteran, lalu catat hasilnya:</p>
+        <div style="overflow-x:auto;">
+          <table style="min-width:680px; table-layout:fixed;">
+            <thead>
+              <tr>
+                <th style="width:12%">Percobaan</th>
+                <th style="width:24%">Kenaikan Air di Sedotan</th>
+                <th style="width:22%">Kualitas Butiran Kabut</th>
+                <th style="width:18%">Jarak Jangkau ($\text{cm}$)</th>
+                <th style="width:24%">Kondisi Sambungan</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="center"><strong>Uji 1.1</strong></td>
+                <td>
+                  <select id="u1_naik_1">
+                    <option value="">-- Pilih --</option>
+                    <option value="Naik hingga ujung & menyembur">Naik hingga ujung &amp; menyembur</option>
+                    <option value="Naik sebagian">Naik sebagian</option>
+                    <option value="Tidak naik">Tidak naik</option>
+                  </select>
+                </td>
+                <td>
+                  <select id="u1_kabut_1">
+                    <option value="">-- Pilih --</option>
+                    <option value="Kabut halus merata">Kabut halus merata</option>
+                    <option value="Butiran air besar">Butiran air besar</option>
+                    <option value="Tersendat-sendat">Tersendat-sendat</option>
+                  </select>
+                </td>
+                <td><input type="number" id="u1_jarak_1" min="0" step="0.1" placeholder="cm" oninput="hitungIterasiVenturi()"></td>
+                <td>
+                  <select id="u1_bocor_1">
+                    <option value="">-- Pilih --</option>
+                    <option value="Rapat / tidak bocor">Rapat / tidak bocor</option>
+                    <option value="Sedikit merembes">Sedikit merembes</option>
+                    <option value="Bocor parah">Bocor parah</option>
+                  </select>
+                </td>
+              </tr>
+              <tr>
+                <td class="center"><strong>Uji 1.2</strong></td>
+                <td>
+                  <select id="u1_naik_2">
+                    <option value="">-- Pilih --</option>
+                    <option value="Naik hingga ujung & menyembur">Naik hingga ujung &amp; menyembur</option>
+                    <option value="Naik sebagian">Naik sebagian</option>
+                    <option value="Tidak naik">Tidak naik</option>
+                  </select>
+                </td>
+                <td>
+                  <select id="u1_kabut_2">
+                    <option value="">-- Pilih --</option>
+                    <option value="Kabut halus merata">Kabut halus merata</option>
+                    <option value="Butiran air besar">Butiran air besar</option>
+                    <option value="Tersendat-sendat">Tersendat-sendat</option>
+                  </select>
+                </td>
+                <td><input type="number" id="u1_jarak_2" min="0" step="0.1" placeholder="cm" oninput="hitungIterasiVenturi()"></td>
+                <td>
+                  <select id="u1_bocor_2">
+                    <option value="">-- Pilih --</option>
+                    <option value="Rapat / tidak bocor">Rapat / tidak bocor</option>
+                    <option value="Sedikit merembes">Sedikit merembes</option>
+                    <option value="Bocor parah">Bocor parah</option>
+                  </select>
+                </td>
+              </tr>
+              <tr>
+                <td class="center"><strong>Uji 1.3</strong></td>
+                <td>
+                  <select id="u1_naik_3">
+                    <option value="">-- Pilih --</option>
+                    <option value="Naik hingga ujung & menyembur">Naik hingga ujung &amp; menyembur</option>
+                    <option value="Naik sebagian">Naik sebagian</option>
+                    <option value="Tidak naik">Tidak naik</option>
+                  </select>
+                </td>
+                <td>
+                  <select id="u1_kabut_3">
+                    <option value="">-- Pilih --</option>
+                    <option value="Kabut halus merata">Kabut halus merata</option>
+                    <option value="Butiran air besar">Butiran air besar</option>
+                    <option value="Tersendat-sendat">Tersendat-sendat</option>
+                  </select>
+                </td>
+                <td><input type="number" id="u1_jarak_3" min="0" step="0.1" placeholder="cm" oninput="hitungIterasiVenturi()"></td>
+                <td>
+                  <select id="u1_bocor_3">
+                    <option value="">-- Pilih --</option>
+                    <option value="Rapat / tidak bocor">Rapat / tidak bocor</option>
+                    <option value="Sedikit merembes">Sedikit merembes</option>
+                    <option value="Bocor parah">Bocor parah</option>
+                  </select>
+                </td>
+              </tr>
+              <tr>
+                <td colspan="3" style="text-align:right;"><strong>Rata-rata Jarak Jangkau Uji Coba 1:</strong></td>
+                <td><input type="text" id="u1_rata" readonly placeholder="0.0 cm" style="font-weight:700; color:var(--pink-neon);"></td>
+                <td style="font-size:0.8rem; color:var(--text-muted);">Target: &ge; 100 cm</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:0.86rem; color:var(--text-muted); margin-top:6px;"><strong>T1. Evaluasi Target Awal:</strong> Apakah purwarupa sudah mencapai target optimal (&ge; 100 cm dengan kabut halus tanpa kebocoran)? Jelaskan bukti pengamatannya!</p>
+        <textarea id="edp_t1" rows="2" placeholder="Tuliskan hasil evaluasi target uji coba 1..."></textarea>
+        <p style="font-size:0.86rem; color:var(--text-muted); margin-top:8px;"><strong>T2. Diagnosis Kelemahan Desain (Sains &amp; Matematika):</strong> Bagian mana yang menjadi penyebab utama semprotan belum optimal (misal: sudut sedotan tidak tepat $90^\circ$, diameter pipa tiup terlalu lebar sehingga kelajuan $v$ kecil, atau sambungan bocor)? Kaitkan dengan $A \cdot v = \text{konstan}$ dan Hukum Bernoulli!</p>
+        <textarea id="edp_t2" rows="2" placeholder="Tuliskan diagnosis kelemahan desain berdasarkan konsep fisika..."></textarea>
+      </div>
+
+      <div class="q-item" style="border-left-color: var(--success);">
+        <h3 style="color:var(--success); margin-top:0;">Tahap 6: Evaluasi &amp; Perbaikan Desain (<em>Improve</em> — Iterasi Modifikasi)</h3>
+        <p style="font-size:0.86rem; color:var(--text-muted);"><strong>I1. Rencana &amp; Tindakan Modifikasi:</strong> Perubahan teknis apa yang kelompokmu lakukan untuk memperbaiki kelemahan dari Uji Coba 1 (contoh: memperkecil lubang ujung pipa tiup, mengatur tinggi celah mulut sedotan, atau merapatkan sambungan)?</p>
+        <textarea id="edp_i1" rows="2" placeholder="Jelaskan modifikasi spesifik yang dilakukan pada desain purwarupa..."></textarea>
+
+        <p style="font-size:0.85rem; color:var(--text-muted); margin-top:10px;">Lakukan 3 kali pengujian ulang setelah desain dimodifikasi:</p>
+        <div style="overflow-x:auto;">
+          <table style="min-width:680px; table-layout:fixed;">
+            <thead>
+              <tr>
+                <th style="width:12%">Percobaan</th>
+                <th style="width:24%">Kenaikan Air di Sedotan</th>
+                <th style="width:22%">Kualitas Butiran Kabut</th>
+                <th style="width:18%">Jarak Jangkau ($\text{cm}$)</th>
+                <th style="width:24%">Kondisi Sambungan</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="center"><strong>Uji 2.1</strong></td>
+                <td>
+                  <select id="u2_naik_1">
+                    <option value="">-- Pilih --</option>
+                    <option value="Naik hingga ujung & menyembur">Naik hingga ujung &amp; menyembur</option>
+                    <option value="Naik sebagian">Naik sebagian</option>
+                    <option value="Tidak naik">Tidak naik</option>
+                  </select>
+                </td>
+                <td>
+                  <select id="u2_kabut_1">
+                    <option value="">-- Pilih --</option>
+                    <option value="Kabut halus merata">Kabut halus merata</option>
+                    <option value="Butiran air besar">Butiran air besar</option>
+                    <option value="Tersendat-sendat">Tersendat-sendat</option>
+                  </select>
+                </td>
+                <td><input type="number" id="u2_jarak_1" min="0" step="0.1" placeholder="cm" oninput="hitungIterasiVenturi()"></td>
+                <td>
+                  <select id="u2_bocor_1">
+                    <option value="">-- Pilih --</option>
+                    <option value="Rapat / tidak bocor">Rapat / tidak bocor</option>
+                    <option value="Sedikit merembes">Sedikit merembes</option>
+                    <option value="Bocor parah">Bocor parah</option>
+                  </select>
+                </td>
+              </tr>
+              <tr>
+                <td class="center"><strong>Uji 2.2</strong></td>
+                <td>
+                  <select id="u2_naik_2">
+                    <option value="">-- Pilih --</option>
+                    <option value="Naik hingga ujung & menyembur">Naik hingga ujung &amp; menyembur</option>
+                    <option value="Naik sebagian">Naik sebagian</option>
+                    <option value="Tidak naik">Tidak naik</option>
+                  </select>
+                </td>
+                <td>
+                  <select id="u2_kabut_2">
+                    <option value="">-- Pilih --</option>
+                    <option value="Kabut halus merata">Kabut halus merata</option>
+                    <option value="Butiran air besar">Butiran air besar</option>
+                    <option value="Tersendat-sendat">Tersendat-sendat</option>
+                  </select>
+                </td>
+                <td><input type="number" id="u2_jarak_2" min="0" step="0.1" placeholder="cm" oninput="hitungIterasiVenturi()"></td>
+                <td>
+                  <select id="u2_bocor_2">
+                    <option value="">-- Pilih --</option>
+                    <option value="Rapat / tidak bocor">Rapat / tidak bocor</option>
+                    <option value="Sedikit merembes">Sedikit merembes</option>
+                    <option value="Bocor parah">Bocor parah</option>
+                  </select>
+                </td>
+              </tr>
+              <tr>
+                <td class="center"><strong>Uji 2.3</strong></td>
+                <td>
+                  <select id="u2_naik_3">
+                    <option value="">-- Pilih --</option>
+                    <option value="Naik hingga ujung & menyembur">Naik hingga ujung &amp; menyembur</option>
+                    <option value="Naik sebagian">Naik sebagian</option>
+                    <option value="Tidak naik">Tidak naik</option>
+                  </select>
+                </td>
+                <td>
+                  <select id="u2_kabut_3">
+                    <option value="">-- Pilih --</option>
+                    <option value="Kabut halus merata">Kabut halus merata</option>
+                    <option value="Butiran air besar">Butiran air besar</option>
+                    <option value="Tersendat-sendat">Tersendat-sendat</option>
+                  </select>
+                </td>
+                <td><input type="number" id="u2_jarak_3" min="0" step="0.1" placeholder="cm" oninput="hitungIterasiVenturi()"></td>
+                <td>
+                  <select id="u2_bocor_3">
+                    <option value="">-- Pilih --</option>
+                    <option value="Rapat / tidak bocor">Rapat / tidak bocor</option>
+                    <option value="Sedikit merembes">Sedikit merembes</option>
+                    <option value="Bocor parah">Bocor parah</option>
+                  </select>
+                </td>
+              </tr>
+              <tr>
+                <td colspan="3" style="text-align:right;"><strong>Rata-rata Jarak Jangkau Uji Coba 2:</strong></td>
+                <td><input type="text" id="u2_rata" readonly placeholder="0.0 cm" style="font-weight:700; color:var(--success);"></td>
+                <td><span id="edp_selisih_lbl" style="font-size:0.8rem; font-weight:700; color:var(--success);">Selisih: 0.0 cm</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p style="font-size:0.86rem; color:var(--text-muted); margin-top:6px;"><strong>I2. Refleksi Iterasi &amp; Kesimpulan Akhir:</strong> Bandingkan rata-rata jarak jangkau serta kehalusan kabut antara Uji Coba 1 dan Uji Coba 2. Apakah modifikasi desain terbukti efektif meningkatkan kinerja purwarupa?</p>
+        <textarea id="edp_i2" rows="2" placeholder="Tuliskan kesimpulan perbandingan sebelum dan sesudah perbaikan desain..."></textarea>
+
+        <div style="margin-top:12px; display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <button class="btn" onclick="simpanProyekLKPD2()">Simpan &amp; Kirim Laporan Proyek LKPD 2</button>
+          <span id="fb_lkpd2_proyek" class="feedback" style="margin-top:0;"></span>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -911,6 +1196,40 @@ function recordLKPD2(row) {
   document.getElementById('b2_e' + row).value = (E / 1000).toFixed(1);
 }
 
+function hitungIterasiVenturi() {
+  const j1 = [1, 2, 3].map(i => parseFloat(document.getElementById('u1_jarak_' + i).value)).filter(v => !isNaN(v));
+  const j2 = [1, 2, 3].map(i => parseFloat(document.getElementById('u2_jarak_' + i).value)).filter(v => !isNaN(v));
+  const r1 = j1.length ? (j1.reduce((a, b) => a + b, 0) / j1.length) : 0;
+  const r2 = j2.length ? (j2.reduce((a, b) => a + b, 0) / j2.length) : 0;
+  document.getElementById('u1_rata').value = j1.length ? r1.toFixed(1) + ' cm' : '';
+  document.getElementById('u2_rata').value = j2.length ? r2.toFixed(1) + ' cm' : '';
+  const diff = r2 - r1;
+  const pct = r1 > 0 ? ((diff / r1) * 100).toFixed(1) : '0.0';
+  const tanda = diff >= 0 ? '+' : '';
+  document.getElementById('edp_selisih_lbl').innerText = `Selisih: ${tanda}${diff.toFixed(1)} cm (${tanda}${pct}%)`;
+}
+
+function simpanProyekLKPD2() {
+  hitungIterasiVenturi();
+  const r1 = document.getElementById('u1_rata').value || '0 cm';
+  const r2 = document.getElementById('u2_rata').value || '0 cm';
+  const selisih = document.getElementById('edp_selisih_lbl').innerText;
+  const proyekDetail = {
+    askKonsep: document.getElementById('edp_ask_konsep').value.trim(),
+    imagineIde: document.getElementById('edp_imagine_ide').value.trim(),
+    planBahan: document.getElementById('edp_plan_bahan').value.trim(),
+    planDesain: document.getElementById('edp_plan_konsep').value.trim(),
+    testEvaluasi: document.getElementById('edp_t1').value.trim(),
+    testDiagnosis: document.getElementById('edp_t2').value.trim(),
+    improveModifikasi: document.getElementById('edp_i1').value.trim(),
+    improveKesimpulan: document.getElementById('edp_i2').value.trim(),
+    rataUji1: r1,
+    rataUji2: r2
+  };
+  document.getElementById('fb_lkpd2_proyek').innerHTML = `<span class="correct">✓ Data Proyek Venturi Sprayer tersimpan (Uji 1: ${r1} → Uji 2: ${r2} | ${selisih}).</span>`;
+  kirimProgress("Mengerjakan", `LKPD 2 Venturi (${r1} -> ${r2})`, proyekDetail);
+}
+
 function getPipeHalfHeight(x, A2) {
   const h1 = 62, h2 = Math.max(18, (A2 / 2.5) * 62), dist = Math.abs(x - 430);
   if (dist > 180) return h1;
@@ -1097,16 +1416,20 @@ function selesaiEvaluasi() {
   if (window.MathJax && MathJax.typesetPromise) { MathJax.typesetPromise(); }
 }
 
-function kirimProgress(status, posisiSoal) {
+function kirimProgress(status, posisiSoal, proyekDetail = null) {
   if (!WEB_APP_URL.startsWith("http")) return;
   const st = hitungStatistik(), now = new Date().toLocaleString("id-ID", { dateStyle: "short", timeStyle: "short" });
   const payload = {
     sessionId: SESSION_ID, waktuUpdate: now,
     nama: document.getElementById("namaSiswa").value.trim() || "Siswa Tanpa Nama",
     kelas: document.getElementById("kelasSiswa").value.trim() || "Kelas XI",
+    kelompok: document.getElementById("kelompokSiswa").value.trim() || "-",
     status: status, posisiSoal: posisiSoal, terjawab: st.terjawab,
     benar: st.benar, salah: st.salah, skor: st.skor, nomorBenar: st.nomorBenar
   };
+  if (proyekDetail) {
+    payload.proyekEDP = proyekDetail;
+  }
   document.getElementById("syncStatus").innerText = "● Menyinkronkan (" + status + ")...";
   fetch(WEB_APP_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) })
     .then(() => { document.getElementById("syncStatus").innerText = "● Tersimpan ke Sheets (" + now + ")"; });
@@ -1144,6 +1467,26 @@ function renderEsai() {
     </div>
   `).join('');
 }
+
+const cSketsa = document.getElementById('canvasSketsaPlan');
+let warnaSketsa = '#FF7EB3', sedangGambar = false;
+if (cSketsa) {
+  const ctxS = cSketsa.getContext('2d');
+  ctxS.lineWidth = 2.5; ctxS.lineCap = 'round';
+  const getPos = (e) => {
+    const r = cSketsa.getBoundingClientRect();
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    return { x: (clientX - r.left) * (cSketsa.width / r.width), y: (clientY - r.top) * (cSketsa.height / r.height) };
+  };
+  const mulai = (e) => { sedangGambar = true; const p = getPos(e); ctxS.beginPath(); ctxS.moveTo(p.x, p.y); };
+  const gerak = (e) => { if (!sedangGambar) return; const p = getPos(e); ctxS.strokeStyle = warnaSketsa; ctxS.lineTo(p.x, p.y); ctxS.stroke(); };
+  const selesai = () => { sedangGambar = false; };
+  cSketsa.addEventListener('mousedown', mulai); cSketsa.addEventListener('mousemove', gerak); window.addEventListener('mouseup', selesai);
+  cSketsa.addEventListener('touchstart', mulai, {passive: true}); cSketsa.addEventListener('touchmove', gerak, {passive: true}); window.addEventListener('touchend', selesai);
+}
+function setWarnaSketsa(w) { warnaSketsa = w; }
+function hapusSketsa() { if (cSketsa) cSketsa.getContext('2d').clearRect(0, 0, cSketsa.width, cSketsa.height); }
 
 updateKontinuitas(); updateBernoulli(); renderLKPD3(); renderLKPD4(); renderPG(); renderEsai(); animateLabs();
 </script>
